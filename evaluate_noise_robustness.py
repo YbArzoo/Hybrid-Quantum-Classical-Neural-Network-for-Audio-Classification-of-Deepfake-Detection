@@ -1,5 +1,5 @@
 # evaluate_noise_robustness.py
-import os, glob, joblib
+import os, glob, joblib, argparse
 import numpy as np
 from sklearn.metrics import roc_auc_score, roc_curve, accuracy_score
 from q_eval_pqc_v3 import QuantumHeadV3
@@ -13,16 +13,22 @@ def compute_eer(y_true, y_scores):
 def load_chunks(feature_dir):
     z_files = sorted(glob.glob(os.path.join(feature_dir, "Z_*.npy")))
     y_files = sorted(glob.glob(os.path.join(feature_dir, "y_*.npy")))
+    if not z_files:
+        raise FileNotFoundError(f"No .npy files found in {feature_dir}")
     Z_all = np.vstack([np.load(f) for f in z_files])
     y_all = np.concatenate([np.load(f) for f in y_files])
     return Z_all, y_all
 
 def main():
-    feat_dir = "noisy_eval_embeddings_10dB_QDC"
-    print(f"Loading noisy features from {feat_dir}...")
-    Z_eval, y_eval = load_chunks(feat_dir)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--feat-dir", required=True, help="Directory containing the extracted .npy chunks")
+    args = parser.parse_args()
+
+    print(f"Loading features from {args.feat_dir}...")
+    Z_eval, y_eval = load_chunks(args.feat_dir)
     
     print("Loading trained Quantum Inferpack...")
+    # Kept your exact filename here:
     inferpack = joblib.load("artifacts/vqc_compact_inferpack_new.joblib")
     config = inferpack["pqc_config"]
     classifier = inferpack["classifier"]
@@ -34,7 +40,7 @@ def main():
         tiles=config["tiles"], angle_scale=1.0, shots=shots
     )
 
-    print("Transforming noisy features through the Quantum Circuit...")
+    print("Transforming features through the Quantum Circuit...")
     Q_eval = pqc.transform(Z_eval)
     
     print("Evaluating robustness...")
@@ -45,13 +51,13 @@ def main():
     acc = accuracy_score(y_eval, y_pred_labels)
     eer, eer_thresh = compute_eer(y_eval, y_pred_probs)
 
-    print("\n" + "="*40)
-    print(" NOISE ROBUSTNESS METRICS (10dB AWGN)")
-    print("="*40)
+    print("\n" + "="*50)
+    print(f" EVALUATION METRICS FOR: {args.feat_dir}")
+    print("="*50)
     print(f" AUC: {auc:.4f}")
     print(f" EER: {eer:.4f} (Threshold: {eer_thresh:.4f})")
     print(f" ACC: {acc:.4f}")
-    print("="*40 + "\n")
+    print("="*50 + "\n")
 
 if __name__ == "__main__":
     main()
