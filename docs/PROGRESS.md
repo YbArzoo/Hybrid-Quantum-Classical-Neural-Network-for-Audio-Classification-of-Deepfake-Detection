@@ -186,9 +186,9 @@
 
 - **Findings:**
   1. **Every head degrades in about the same way.** At AWGN 10 dB the six heads lie between 19.6 and 21.3%, and their bootstrap 95% CIs overlap. There is no robustness advantage for the quantum heads, trained or untrained.
-  2. **QDC as in the paper does not help.** It is 0.1–1.8 points *worse* than no denoising for five of six heads and equal for _LiteVQC (19.86 vs 19.96).
+  2. **QDC as in the paper does not help.** It is 0.2–1.8 points *worse* than no denoising for five of six heads and 0.1 better for _LiteVQC (19.86 vs 19.96), well inside the CI.
      - Its quantum gate on its own is the worst variant for every head.
-     - A constant 0.45 mask (pure gain change, no circuit) is within about 1 point of full QDC, and tilt-only (purely classical) is the best QDC variant for every head. Whatever QDC does comes from its classical tilt, not from the circuit.
+     - A constant 0.45 mask (pure gain change, no circuit) is within 1.3 points of full QDC, and tilt-only (purely classical) is the best QDC variant for every head. Whatever QDC does comes from its classical tilt, not from the circuit.
   3. **The classical Wiener filter is the effective denoiser:** it lowers EER by 2–8 points for the trained heads, but only by 0.9 for _LiteVQC.
   4. **Reverb gives a large seed spread** (mlp6 17.2 ± 5.6, L2 frozen 26.9 ± 4.8), so no ranking between heads is reliable there.
 - **Notes:**
