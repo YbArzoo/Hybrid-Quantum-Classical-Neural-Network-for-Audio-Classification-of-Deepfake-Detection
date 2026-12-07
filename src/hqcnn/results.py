@@ -41,6 +41,6 @@ def save(name, config, metrics, seed=None):
         raise FileExistsError(f"{path} exists; results are never overwritten, pick a new name")
     rec = {"name": name, "timestamp": datetime.now(timezone.utc).isoformat(), **run_info(),
            "seed": seed, "config": config, "metrics": metrics}
-    RESULTS.mkdir(exist_ok=True)
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(rec, indent=2))
     return path

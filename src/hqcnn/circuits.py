@@ -30,11 +30,18 @@ RING = _ring_perm()
 ZSIGN = torch.stack([1 - 2 * _bit(_IDX, w) for w in range(NQ)], 1).double()  # (256, 8)
 
 
-def to_angles(x8):
-    """Per-tile standardisation, then x*pi/4 clipped to +-(pi/2 - 1e-4). float32, as in the original."""
+ANG_MAX = math.pi / 2 - 1e-4
+
+
+def standardise(x8):
+    """Per-tile (per row of 8) standardisation, float32 as in the original. Uses no statistics from data."""
     x8 = x8.float()
-    z = (x8 - x8.mean(1, keepdim=True)) / (x8.std(1, keepdim=True, unbiased=False) + 1e-6)
-    return torch.clamp(z * (math.pi / 4), -math.pi / 2 + 1e-4, math.pi / 2 - 1e-4)
+    return (x8 - x8.mean(-1, keepdim=True)) / (x8.std(-1, keepdim=True, unbiased=False) + 1e-6)
+
+
+def to_angles(x8):
+    """Per-tile standardisation, then x*pi/4 clipped to +-(pi/2 - 1e-4), as in the original."""
+    return torch.clamp(standardise(x8) * (math.pi / 4), -ANG_MAX, ANG_MAX)
 
 
 def _product_state(ang):
@@ -51,17 +58,22 @@ def _ry_all(st, th):
     t = st.reshape([m] + [2] * NQ)
     for w in range(NQ):
         a, b = t.select(w + 1, 0), t.select(w + 1, 1)
-        c, s = torch.cos(th[w] / 2), torch.sin(th[w] / 2)
+        c, s = torch.cos(th[..., w] / 2), torch.sin(th[..., w] / 2)
+        if c.ndim:  # per-row angles (M,) -> broadcast over the remaining qubit axes
+            c, s = c.view(-1, *[1] * (a.ndim - 1)), s.view(-1, *[1] * (a.ndim - 1))
         t = torch.stack([c * a - s * b, s * a + c * b], dim=w + 1)
     return t.reshape(m, -1)
 
 
 def circuit(ang, theta):
-    """ang (M, 8) angles, theta (L, 8) -> (M, 8) analytic <Z_w>. Differentiable in both."""
+    """ang (M, 8) angles, theta (L, 8) shared or (M, L, 8) per row -> (M, 8) analytic <Z_w>.
+
+    Differentiable in both. L counts RY layers including the one merged with the encoding (original: L=2).
+    """
     ring = RING.to(ang.device)
-    st = _product_state(ang + theta[0])[:, ring]
-    for layer in range(1, theta.shape[0]):
-        st = _ry_all(st, theta[layer])[:, ring]
+    st = _product_state(ang + theta[..., 0, :])[:, ring]
+    for layer in range(1, theta.shape[-2]):
+        st = _ry_all(st, theta[..., layer, :])[:, ring]
     return (st**2) @ ZSIGN.to(device=ang.device, dtype=st.dtype)
 
 

@@ -55,6 +55,36 @@ def test_matches_audit_qsim_on_real_embeddings():
     assert np.abs(ref - ours).max() < 1e-6
 
 
+def test_per_row_theta_matches_pennylane():
+    rng = np.random.default_rng(7)
+    ang = rng.uniform(-np.pi / 2, np.pi / 2, (20, NQ))
+    theta = rng.uniform(-np.pi, np.pi, (20, 3, NQ))  # a different theta for every row
+    ours = circuit(torch.from_numpy(ang), torch.from_numpy(theta)).numpy()
+    ref = np.stack([np.stack(pl_circuit(ang[i:i + 1], theta[i]), 1)[0] for i in range(20)])
+    assert np.abs(ref - ours).max() < 1e-6
+
+
+def test_gradients_match_pennylane_parameter_shift():
+    pl = qml.QNode(pl_circuit.func, DEV, interface="torch", diff_method="parameter-shift")
+    rng = np.random.default_rng(3)
+    for _ in range(5):
+        ang = torch.from_numpy(rng.uniform(-np.pi / 2, np.pi / 2, (1, NQ)))
+        w = torch.from_numpy(rng.normal(size=NQ))  # random read-out weights -> scalar loss
+        th_ref = torch.tensor(rng.uniform(-np.pi, np.pi, (3, NQ)), requires_grad=True)
+        th_ours = th_ref.detach().clone().requires_grad_(True)
+        (torch.stack(pl(ang, th_ref), 1)[0] @ w).backward()
+        (circuit(ang, th_ours)[0] @ w).backward()
+        assert torch.allclose(th_ref.grad, th_ours.grad, atol=1e-6), (th_ref.grad - th_ours.grad).abs().max()
+
+
+def test_float32_is_within_1e6_of_float64():
+    rng = np.random.default_rng(5)
+    ang = torch.from_numpy(rng.uniform(-np.pi / 2, np.pi / 2, (1000, NQ)))
+    theta = torch.from_numpy(rng.uniform(-np.pi, np.pi, (4, NQ)))
+    diff = (circuit(ang.float(), theta.float()).double() - circuit(ang, theta)).abs().max()
+    assert diff < 1e-6, diff
+
+
 def test_gradients_flow_to_theta():
     theta = torch.zeros(2, NQ, dtype=torch.float64, requires_grad=True)
     ang = torch.rand(4, NQ, dtype=torch.float64)
