@@ -28,3 +28,18 @@ def test_parameter_counts_include_biases():
     assert n_trainable(QuantumHead(layers=2)) == 2 * 8 + 160 + 1
     assert n_trainable(QuantumHead(layers=2, train_theta=False)) == 161
     assert n_trainable(QuantumHead(layers=4, per_tile=True, learn_scale=True)) == 20 * 4 * 8 + 160 + 161
+
+
+def test_mlp_param_counts_match_quantum_budgets():
+    from hqcnn.heads import MLPHead
+    assert [n_trainable(MLPHead(h)) for h in range(7)] == [161, 163, 325, 487, 649, 811, 973]
+    assert MLPHead(2)(prepare(_x(5), "cpu")).shape == (5,)  # accepts tiles (B,20,8) or flat (B,160)
+
+
+def test_fixed_feature_maps_shape_and_determinism():
+    from hqcnn.features import lite_features, rff_features
+    X = _x(10)
+    for f in (lite_features, rff_features):
+        a, b = f(X), f(X)
+        assert a.shape == (10, 160) and np.array_equal(a, b) and np.abs(a).max() <= 1
+    assert not np.array_equal(rff_features(X, 0), rff_features(X, 1))

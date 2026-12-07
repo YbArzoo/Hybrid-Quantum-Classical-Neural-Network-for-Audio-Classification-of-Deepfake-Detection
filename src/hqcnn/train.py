@@ -5,7 +5,37 @@ import time
 import numpy as np
 import torch
 
-from hqcnn.metrics import eer
+from hqcnn.metrics import eer, summary
+
+
+def sweep(make_head, data, *, lrs, seeds, weights_prefix, **train_kw):
+    """Phase 3 procedure for any head: lr by seed-0 dev EER, then all seeds at that lr.
+
+    make_head() must build a fresh head on the GPU; it is called right after torch.manual_seed(seed).
+    Saves each model to f"{weights_prefix}_lr{lr}_seed{seed}.pt". Returns the metrics dict (dev only).
+    """
+    Ztr, ytr, Zdev, ydev = data
+
+    def run(lr, seed):
+        torch.manual_seed(seed)
+        head = make_head()
+        r = fit(head, Ztr, ytr, Zdev, ydev, seed=seed, lr=lr, **train_kw)
+        s = scores(head, Zdev)
+        e, thr = eer(ydev, s, return_threshold=True)
+        weights_prefix.parent.mkdir(parents=True, exist_ok=True)
+        torch.save(head.state_dict(), f"{weights_prefix}_lr{lr}_seed{seed}.pt")
+        print(f"  lr={lr} seed={seed} dev EER {100 * e:.3f}%  epoch {r['best_epoch']}/{r['epochs_run']}", flush=True)
+        return {"lr": lr, "seed": seed, "dev_eer": e, "dev_auc": summary(ydev, s)["auc"], "dev_eer_threshold": thr,
+                "best_epoch": r["best_epoch"], "epochs_run": r["epochs_run"], "train_seconds": r["train_seconds"],
+                "history": r["history"]}
+
+    lr_runs = {lr: run(lr, seeds[0]) for lr in lrs}
+    best_lr = min(lrs, key=lambda lr: lr_runs[lr]["dev_eer"])
+    runs = [lr_runs[best_lr]] + [run(best_lr, s) for s in seeds[1:]]
+    e = np.array([r["dev_eer"] for r in runs])
+    return {"chosen_lr": best_lr, "dev_eer_mean": float(e.mean()), "dev_eer_std": float(e.std(ddof=1)),
+            "dev_auc_mean": float(np.mean([r["dev_auc"] for r in runs])),
+            "lr_search_seed0": {str(lr): lr_runs[lr]["dev_eer"] for lr in lrs}, "seeds": runs}
 
 
 @torch.no_grad()
