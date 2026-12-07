@@ -156,4 +156,4 @@
   - classical dev-selected torch head (mlp6_scaled);
   - L1 logistic on the raw embedding (C=0.5) and on `_LiteVQC` features (C=1.0), refit on train for seeds 0–4.
   - Metrics: EER mean ± std over 5 seeds, plus an utterance-bootstrap 95% CI of the seed-mean EER; AUC; ACC at the clean-dev threshold.
-- **Each cell is computed once and reported whatever the result.** Script: `scripts/phase6_robustness.py`; new module `src/hqcnn/noise.py`; backbone gains a `transform` hook. 47 tests pass.
+- **Each cell is computed once and reported whatever the result.** Script: `scripts/phase6_robustness.py`; new module `src/hqcnn/noise.py`; backbone gains a `transform` hook. 46 tests pass.
