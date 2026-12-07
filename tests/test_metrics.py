@@ -18,3 +18,13 @@ def test_known_eer():
     s = np.r_[np.arange(10), np.arange(5, 15)].astype(float)
     assert 0.2 <= eer(y, s) <= 0.3
     assert summary(y, s, pred=(s >= 7).astype(int))["acc"] == 0.75
+
+
+def test_bootstrap_ci_brackets_the_estimate():
+    from hqcnn.metrics import bootstrap_eer_ci
+    rng = np.random.default_rng(1)
+    y = np.array([0] * 300 + [1] * 700)
+    S = np.stack([y + rng.normal(0, 0.8, len(y)) for _ in range(3)])
+    lo, hi = bootstrap_eer_ci(y, S, n_boot=200)
+    point = np.mean([eer(y, s) for s in S])
+    assert lo < point < hi and hi - lo < 0.1

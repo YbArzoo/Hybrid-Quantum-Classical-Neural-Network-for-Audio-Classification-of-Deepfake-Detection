@@ -18,6 +18,17 @@ def eer(y, s, return_threshold=False):
     return (e, float(thr[i])) if return_threshold else e
 
 
+def bootstrap_eer_ci(y, S, n_boot=1000, seed=0, alpha=0.05):
+    """95% CI of the seed-mean EER, resampling utterances with replacement. S: (n_seeds, N) scores."""
+    rng = np.random.default_rng(seed)
+    y, S = np.asarray(y), np.atleast_2d(S)
+    stats = []
+    for _ in range(n_boot):
+        i = rng.integers(0, len(y), len(y))
+        stats.append(np.mean([eer(y[i], s[i]) for s in S]))
+    return float(np.quantile(stats, alpha / 2)), float(np.quantile(stats, 1 - alpha / 2))
+
+
 def summary(y, s, pred=None):
     """AUC, EER and (if predictions are given) accuracy, as plain floats."""
     out = {"auc": float(roc_auc_score(y, s)), "eer": eer(y, s), "n": int(len(y))}
