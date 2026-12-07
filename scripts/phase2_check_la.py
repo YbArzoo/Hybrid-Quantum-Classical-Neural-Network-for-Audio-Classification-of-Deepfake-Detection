@@ -31,10 +31,17 @@ def main(la_root):
         assert len(rows) == n and labels[0] == n_bona and labels[1] == n_spoof, (
             f"{part}: {len(rows)} rows, {labels[0]} bonafide / {labels[1]} spoof; expected {n} / {n_bona} / {n_spoof}")
         assert len(set(utts)) == n, f"{part}: duplicate utterance ids in protocol"
-        assert len(flacs) == n, f"{part}: {len(flacs)} flac files, expected {n}"
-        assert set(utts) == flacs, f"{part}: protocol and flac files differ ({len(set(utts) ^ flacs)} ids)"
+        missing = set(utts) - flacs
+        assert not missing, f"{part}: {len(missing)} protocol utterances have no flac file"
+        # the official dev/eval folders also hold ASV enrollment audio (LA_D_A*, LA_E_A*), listed in the ASV
+        # protocols; anything else is unexpected
+        extra = flacs - set(utts)
+        enrol = set(" ".join(f.read_text() for f in (la_root / "ASVspoof2019_LA_asv_protocols").glob(
+            f"*.{part}.*.trn.txt")).split()) if part != "train" else set()
+        assert extra <= enrol, f"{part}: {len(extra - enrol)} flac files in neither the CM nor the ASV protocols"
         assert attacks == ATTACKS[part], f"{part}: spoof attacks {sorted(attacks)}"
         report[part] = {"n": n, "bonafide": labels[0], "spoof": labels[1], "flac_files": len(flacs),
+                        "asv_enrollment_files_ignored": len(extra),
                         "attacks": dict(sorted(Counter(r[1] for r in rows).items()))}
 
         if part in ("train", "eval"):  # saved embeddings must cover exactly these utterances
