@@ -1,0 +1,41 @@
+10dB first-2000 labels == QDC labels: True
+
+[A] Paper's saved model (on non-quantum Lite features):
+  clean                            AUC 0.9979  EER  2.09%  ACC 94.84%
+  noisy_eval_embeddings_10dB       AUC 0.8591  EER 21.16%  ACC 61.43%
+  noisy_eval_embeddings_10dB_QDC   AUC 0.8922  EER 21.19%  ACC 80.35%
+  wiener_eval_embeddings           AUC 0.8833  EER 16.53%  ACC 93.00%
+  reverb_eval_embeddings           AUC 0.7524  EER 31.78%  ACC 90.70%
+  10dB first 2000 (same as QDC set) AUC 0.8627  EER 21.19%  ACC 61.85%
+
+[B] REAL quantum circuit (PennyLane-equivalent), read-out retrained exactly as repo (C=0.5):
+  non-zero weights: 18
+  clean                            AUC 0.9916  EER  2.64%  ACC 94.27%
+  noisy_eval_embeddings_10dB       AUC 0.8467  EER 22.18%  ACC 65.18%
+  noisy_eval_embeddings_10dB_QDC   AUC 0.8264  EER 22.03%  ACC 83.35%
+  wiener_eval_embeddings           AUC 0.8419  EER 21.61%  ACC 92.90%
+  reverb_eval_embeddings           AUC 0.6705  EER 36.02%  ACC 90.35%
+  10dB first 2000 (same as QDC set) AUC 0.8560  EER 21.19%  ACC 65.80%
+
+[D] Paper's classical ablation reproduced (80/20 split of EVAL set, C=0.105, scaled):
+  nz 55 AUC 0.9993  EER  1.04%  ACC 99.05% on 14248 utts
+
+[C] FAIR sweep: train on ASVspoof TRAIN, test on full EVAL (71,237), same settings:
+  classical raw 160-D    C=0.002  nz=  9   AUC 0.9945  EER  3.58%  ACC 92.28%
+  classical raw 160-D    C=0.003  nz= 11   AUC 0.9950  EER  3.37%  ACC 92.90%
+  classical raw 160-D    C=0.005  nz= 12   AUC 0.9956  EER  3.09%  ACC 93.39%
+  classical raw 160-D    C=0.008  nz= 17   AUC 0.9963  EER  2.83%  ACC 93.81%
+  classical raw 160-D    C=0.01   nz= 15   AUC 0.9966  EER  2.71%  ACC 94.13%
+  classical raw 160-D    C=0.02   nz= 15   AUC 0.9969  EER  2.54%  ACC 94.45%
+  classical raw 160-D    C=0.05   nz= 26   AUC 0.9971  EER  2.49%  ACC 94.78%
+  classical raw 160-D    C=0.1    nz= 31   AUC 0.9972  EER  2.41%  ACC 95.10%
+  classical raw 160-D    C=0.5    nz= 35   AUC 0.9974  EER  2.31%  ACC 95.44%
+  real quantum 160-D     C=0.002  nz=  4   AUC 0.9779  EER  4.08%  ACC 90.54%
+  real quantum 160-D     C=0.003  nz=  4   AUC 0.9775  EER  4.13%  ACC 90.58%
+  real quantum 160-D     C=0.005  nz=  5   AUC 0.9777  EER  4.23%  ACC 90.77%
+  real quantum 160-D     C=0.008  nz=  5   AUC 0.9781  EER  4.32%  ACC 91.10%
+  real quantum 160-D     C=0.01   nz=  5   AUC 0.9782  EER  4.36%  ACC 91.26%
+  real quantum 160-D     C=0.02   nz=  5   AUC 0.9783  EER  4.38%  ACC 91.63%
+  real quantum 160-D     C=0.05   nz=  8   AUC 0.9801  EER  3.92%  ACC 91.89%
+  real quantum 160-D     C=0.1    nz= 10   AUC 0.9842  EER  3.18%  ACC 92.73%
+  real quantum 160-D     C=0.5    nz= 18   AUC 0.9914  EER  2.65%  ACC 94.28%
