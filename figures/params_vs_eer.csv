@@ -50,8 +50,17 @@ L1 read-out on untrained quantum circuit,quantum_untrained C=1.0,25.6,2.69653985
 L1 read-out on untrained quantum circuit,L2_shared_frozen (dense read-out),161,3.1415384087558964,0.5678328675502785,results/phase3_eval.json
 "Quantum head, θ trained",L1_shared,169,3.0998548670985,0.12487455498671227,results/phase3_eval.json
 "Quantum head, θ trained",L2_shared,177,2.9653449890860335,0.32995754938636923,results/phase3_eval.json
+"Quantum head, θ trained",L2_shared_reupload,177,2.749140724301526,0.1557336872923155,results/phase3b_eval.json
 "Quantum head, θ trained",L3_shared,185,2.6894867621218084,0.17383337897925566,results/phase3_eval.json
+"Quantum head, θ trained",L2_shared_reupload_rz,185,2.734672235482777,0.21929670159930767,results/phase3b_eval.json
+"Quantum head, θ trained",L2_shared_rz,185,2.749923417391911,0.22297529291135917,results/phase3b_eval.json
+"Quantum head, θ trained",L3_shared_reupload,185,3.0452682228031276,0.2120656682093988,results/phase3b_eval.json
 "Quantum head, θ trained",L4_shared (dev-selected),193,2.6138481531986724,0.04075121889575556,results/phase3_eval.json
+"Quantum head, θ trained",L4_shared_reupload,193,2.7651253710449444,0.1581506377022566,results/phase3b_eval.json
+"Quantum head, θ trained",L3_shared_reupload_rz,201,3.0400443663007057,0.20765001133445157,results/phase3b_eval.json
+"Quantum head, θ trained",L3_shared_rz,201,2.6167731586860383,0.07084072615545964,results/phase3b_eval.json
+"Quantum head, θ trained",L4_shared_reupload_rz,217,2.767737299296157,0.1680162190720437,results/phase3b_eval.json
+"Quantum head, θ trained",L4_shared_rz,217,2.603400440193831,0.037377467496396075,results/phase3b_eval.json
 "Quantum head, θ trained",L1_tile,321,2.71069526536765,0.0727141268431523,results/phase3_eval.json
 "Quantum head, θ trained",L1_shared_scale,329,2.8898136905248757,0.25041616962829755,results/phase3_eval.json
 "Quantum head, θ trained",L2_shared_scale,337,2.7265233734929906,0.1446711324539249,results/phase3_eval.json

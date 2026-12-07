@@ -38,6 +38,10 @@ def load_points():
         label = name + (" (dev-selected)" if name == sel else "") + (" (dense read-out)" if name.endswith("frozen") else "")
         pts.append((series, label, r["n_trainable"], 100 * r["eval"]["eer"]["mean"], 100 * r["eval"]["eer"]["std"],
                     "results/phase3_eval.json"))
+    p3b = RESULTS / "phase3b_eval.json"  # pre-declared re-uploading / RZ variants, if run
+    for name, r in (json.loads(p3b.read_text())["metrics"].items() if p3b.exists() else []):
+        pts.append(("Quantum head, θ trained", name, r["n_trainable"], 100 * r["eval"]["eer"]["mean"],
+                    100 * r["eval"]["eer"]["std"], "results/phase3b_eval.json"))
     for name, r in t4["metrics"].items():
         pts.append(("Classical head, trained (logistic / tiny MLP)", name, r["n_trainable"],
                     100 * r["eval"]["eer"]["mean"], 100 * r["eval"]["eer"]["std"], "results/phase4_torch_eval.json"))

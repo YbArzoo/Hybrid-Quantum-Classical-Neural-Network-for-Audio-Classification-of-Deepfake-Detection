@@ -91,3 +91,14 @@
   - the **overall quantum headline = lowest mean dev EER across all 25 trained quantum configs** (16 from Phase 3 + 9 from Phase 3b = 25), chosen before eval is loaded;
   - the paper states how many quantum configurations were tried (Phase 3: 16 trained + 1 frozen; Phase 3b: 9).
 - **No further variants after this** unless the user asks again; each one would be another look at eval.
+
+## 2026-12-07 — Phase 3b results (pre-declared variants; done)
+- `results/phase3b/*.json` (sweep, commit `e381f7a`, clean), `results/phase3b_eval.json` (one-time eval).
+- **Dev / eval EER, 5 seeds:**
+  - Re-uploading: L2 0.52 / 2.75%, L3 0.71 / 3.05%, L4 0.53 / 2.77%.
+  - RZ: L2 0.57 / 2.75%, L3 0.47 / 2.62%, **L4 0.455 / 2.60 ± 0.04% (217 params)**.
+  - Both: L2 0.52 / 2.74%, L3 0.70 / 3.04%, L4 0.52 / 2.77%.
+- **Overall dev-selected quantum (pre-declared rule, 25 trained configs): still L4_shared (dev 0.447%), eval 2.61 ± 0.04%, CI [2.44, 2.80]%, 193 params.** Re-uploading hurts slightly; RZ is neutral. The conclusion is unchanged: competitive with, slightly behind, matched classical heads (2.28–2.34%).
+- The figure now includes the 9 variants in the quantum series (`figures/params_vs_eer.*`).
+- **User's framing guidance (2026-12-07):** the paper will say the trained quantum head is *competitive*, not superior. The user also asked whether the quantum part reduces cost. Answer given: no. Classical heads are the same size or smaller (21–161 vs 193 params), the head is ~0.00007% of the ~300M-param frozen backbone, and inference needs 20 circuits per utterance (× shots on hardware) vs one 160-element dot product. The paper must not claim reduced size or compute.
+- **Next step:** Phase 5 (shot noise: 128/512/1024/4096/analytic on the dev-selected head and a few others; optional shot-aware training). Then Phase 6, which needs the user's OK on subset size and runtime (PLAN §7).
