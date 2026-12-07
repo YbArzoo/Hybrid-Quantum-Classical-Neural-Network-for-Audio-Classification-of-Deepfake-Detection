@@ -211,3 +211,8 @@
   - Strip the co-author trailers from history first, with an old→new commit map, because `results/*.json` record the old hashes.
   - Push only after the Phase 8 claims are agreed.
 - **Next:** history rewrite + commit map (local only). Then the PLAN §7 decision point before Phase 8: agree the final claims with the user and supervisors.
+- **History rewrite done (2026-12-08):**
+  - The co-author trailers were removed from all 29 affected commits (`git filter-branch --msg-filter`). File contents are unchanged (`git diff pre-strip-backup main` is empty).
+  - Every commit hash changed. `docs/commit_map.csv` maps old → new for all 31 commits; it covers all 12 commits recorded in `results/*.json` (`git_commit` there is the **old** hash).
+  - Backups until the user confirms: branch `pre-strip-backup` and `..\QCNN_fixed_pre-strip.bundle`.
+  - Remote `origin` added (the original GitHub repo). **Nothing pushed.**

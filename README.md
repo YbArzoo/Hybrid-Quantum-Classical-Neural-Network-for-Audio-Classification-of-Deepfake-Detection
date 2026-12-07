@@ -38,5 +38,7 @@ own (see the docstring at the top of each file in `scripts/`). Run the tests wit
 - `src/hqcnn/`: circuits, heads, training, metrics, backbone, noise and QDC, provenance (`results.py`).
 - `scripts/phaseN_*.py`: one script per phase; `scripts/freeze.py` writes the manifest and the report.
 - `results/`: one JSON per result (config, seed, git commit, package versions). `figures/`: PDF/PNG plus CSV data.
+- `docs/commit_map.csv`: the history was rewritten once to remove tool trailers; `git_commit` in `results/*.json` is the
+  old hash, mapped here to the current one.
 - `docs/PLAN.md`: plan and rules; `docs/PROGRESS.md`: dated log, including the pre-declarations made before
   each experiment.
