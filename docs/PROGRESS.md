@@ -133,3 +133,27 @@
 - **Caveat:** shot noise only. No gate or readout errors, decoherence or device noise model (the PLAN marks the device-noise model as optional; not done). The paper must label this as a shot-noise simulation.
 - Tests: 41 pass.
 - **Next step:** Phase 6 (acoustic robustness on the same subset, plus the honest QDC ablation). Per PLAN §7, confirm the subset size and runtime budget with the user before starting.
+
+## 2026-12-07 — Phase 6 pre-declaration (written and committed BEFORE any Phase 6 extraction or eval)
+- **User decision (PLAN §7):** subset of 10,000 eval utterances; runtime budget about 2 h is OK.
+- **Subset:** `data/subsets/noise_subset.csv`, a stratified split by attack (sklearn `train_test_split`, seed 0): 1,032 bonafide and 689–690 per attack A07–A19. sha256 is in `results/phase6/subset.json`. Every condition uses this list.
+- **Conditions (11):** clean (re-extracted; must match the saved eval embeddings, cosine > 0.999); AWGN at 0, 5, 10 and 20 dB; reverb (RT60 0.3 s, reverb only); 10 dB + Wiener; and the 10 dB QDC variants:
+  - a. QDC as in the paper;
+  - b. tilt only (gate = 0.5);
+  - c. gate only (no tilt);
+  - d. none (= AWGN 10 dB);
+  - **a constant 0.45 mask** (no gate, no tilt). Added because QDC changes the waveform level and the backbone gets raw, unnormalised audio.
+  - Ablation e (trained QDC) is not done.
+- **Noise is seeded per utterance** (`default_rng([utt_number, snr])`), so all 10 dB variants share the identical noisy waveform. The original used unseeded global noise.
+- **QDC:** exact port of `quantum_stft_denoiser.py` + `quantum_denoiser_v2.py` (copied verbatim to `docs/reference/`).
+  - Verified against the original to < 1e-5 (with a PennyLane stand-in for its qiskit layer), and the circuit against PennyLane to < 1e-10.
+  - Shots: **1,024**, as the paper states (the code's default was 128). CNOT order as in the **code**, `cx(0,1)` then `cx(1,0)`; the paper's description must be corrected.
+  - Parameters are the original's zeros (never trained). **Finding (tested):** with zero parameters the circuit gives ⟨Z0⟩ = cos a·cos b and ⟨Z1⟩ = cos a, so the "quantum gate" is exactly sigmoid(0.45·cos a·(1 + cos b)), a closed-form classical function of two frame features (`tests/test_noise.py`).
+- **Heads (6, all trained on clean train and tuned on clean dev; nothing adapted to noise):**
+  - quantum L4_shared (dev-selected);
+  - quantum L2_shared_frozen (untrained original circuit);
+  - classical linear_tile;
+  - classical dev-selected torch head (mlp6_scaled);
+  - L1 logistic on the raw embedding (C=0.5) and on `_LiteVQC` features (C=1.0), refit on train for seeds 0–4.
+  - Metrics: EER mean ± std over 5 seeds, plus an utterance-bootstrap 95% CI of the seed-mean EER; AUC; ACC at the clean-dev threshold.
+- **Each cell is computed once and reported whatever the result.** Script: `scripts/phase6_robustness.py`; new module `src/hqcnn/noise.py`; backbone gains a `transform` hook. 47 tests pass.

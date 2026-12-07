@@ -1,0 +1,41 @@
+{
+  "name": "phase6/subset",
+  "timestamp": "2026-12-07T12:17:08.133110+00:00",
+  "git_commit": "ad5258af520c4ca2a5926cc2dc5543b42e243f67",
+  "git_dirty": true,
+  "env": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "torch": "2.14.1+cu126",
+    "cuda": "12.6",
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "pennylane": "0.45.1",
+    "sklearn": "1.9.1"
+  },
+  "seed": null,
+  "config": {
+    "n": 10000,
+    "stratify": "attack (bonafide '-' + A07-A19)",
+    "seed": 0,
+    "file": "data/subsets/noise_subset.csv",
+    "sha256": "cc4a57de5c04bdf4e021b64425a268132b08330d9e636c8c97eb06fa617c6f91"
+  },
+  "metrics": {
+    "counts": {
+      "-": 1032,
+      "A07": 690,
+      "A08": 690,
+      "A09": 690,
+      "A10": 690,
+      "A11": 690,
+      "A12": 689,
+      "A13": 690,
+      "A14": 690,
+      "A15": 690,
+      "A16": 690,
+      "A17": 690,
+      "A18": 690,
+      "A19": 689
+    }
+  }
+}

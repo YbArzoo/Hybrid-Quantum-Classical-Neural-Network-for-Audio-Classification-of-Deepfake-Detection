@@ -45,13 +45,17 @@ def frame_samples(n, sr, seg_sec, hop_sec):
     return [(s, s + seg) for s in starts]
 
 
-def windows(path):
-    """(n_windows, 64000) float32 array for one file."""
+def windows(path, transform=None):
+    """(n_windows, 64000) float32 array for one file. transform(wav, path) -> wav of the same length is applied
+    to the whole waveform before windowing (Phase 6 degradations / denoisers), as in the original scripts."""
     wav, sr = sf.read(path, dtype="float32", always_2d=False)
     if wav.ndim > 1:
         wav = wav.mean(axis=1).astype("float32")
     if sr != SR:
         raise ValueError(f"{path}: sample rate {sr}, expected {SR} (the original never resampled)")
+    if transform is not None:
+        n, wav = len(wav), transform(wav, path)
+        assert len(wav) == n and wav.dtype == np.float32, f"{path}: transform changed length or dtype"
     out = []
     for a, b in frame_samples(len(wav), sr, SEG_SEC, HOP_SEC):
         seg = wav[a:b]
@@ -60,9 +64,9 @@ def windows(path):
 
 
 @torch.no_grad()
-def embed_files(paths, ssl, aasist, device="cuda", max_windows=16):
+def embed_files(paths, ssl, aasist, device="cuda", max_windows=16, transform=None):
     """List of audio paths -> (N, 160) float32 embeddings. Any unreadable file raises."""
-    wins = [windows(p) for p in paths]
+    wins = [windows(p, transform) for p in paths]
     owner = np.repeat(np.arange(len(paths)), [len(w) for w in wins])
     allw = np.concatenate(wins)
     feats = np.empty((len(allw), 160), np.float32)
