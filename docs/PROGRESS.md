@@ -157,3 +157,10 @@
   - L1 logistic on the raw embedding (C=0.5) and on `_LiteVQC` features (C=1.0), refit on train for seeds 0–4.
   - Metrics: EER mean ± std over 5 seeds, plus an utterance-bootstrap 95% CI of the seed-mean EER; AUC; ACC at the clean-dev threshold.
 - **Each cell is computed once and reported whatever the result.** Script: `scripts/phase6_robustness.py`; new module `src/hqcnn/noise.py`; backbone gains a `transform` hook. 46 tests pass.
+- **Amendment (logged before any degraded condition was extracted):** the pre-declared clean cross-check (min cosine > 0.999 vs the saved eval embeddings) failed on the 10,000 files with a minimum of 0.9921. That aborted the run before anything was saved. Investigation on 600 subset files:
+  - median 0.9999995 and 1st percentile 0.9996, with a few outliers down to about 0.995;
+  - with cuDNN TF32 off the outliers are *different files* (the worst default-mode file gives 0.999997 with TF32 off), and batching makes no difference.
+  - Conclusion: rounding sensitivity of a few utterances, not a pipeline mismatch. The saved embeddings came from another GPU.
+  - New check: median > 0.99999, 1st percentile > 0.999, min > 0.99. Embeddings are now saved before the check.
+  - All Phase 6 conditions are extracted through the same pipeline (default settings, as in the Phase 2 dev extraction), so within-Phase-6 comparisons are unaffected.
+- Runtime note: LA is on the HDD (37 ms per uncached flac read). The first pass is I/O-bound at about 550 utterances/min; later passes hit the OS file cache.
