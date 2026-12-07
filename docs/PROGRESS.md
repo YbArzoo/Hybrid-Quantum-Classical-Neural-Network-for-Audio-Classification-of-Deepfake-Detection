@@ -22,3 +22,22 @@
   - `files_*_chunk_*.json` (train/eval only) gives an utterance ID per row (`LA_T_…`, `LA_E_…`), which per-attack EER needs. The noisy sets have no ID files; they're aligned with eval by row.
   - `best_w2v_model.pth` is only 1.9 MB, so the Wav2Vec2 weights are probably downloaded from HuggingFace at load time. That's a large-model download: **ask the user before Phase 2**.
 - **Next step:** Phase 1. Port `qsim.py` into `src/hqcnn/circuits.py`, add a PennyLane-equivalence test, add a results-JSON writer (config, seed, git hash, versions), and reproduce the audit numbers into `results/phase1_audit.json`.
+
+## 2026-12-07 — Phase 1: audit reproduced (done, with small documented differences)
+- **Commits:** `14d8fd2` (Phase 0), `f0eb3a6` (simulator, metrics, results writer), `94e2538` (fit over solver seeds), `4739db7` (EER fix). `results/phase1_audit.json` was made from `4739db7` with a clean tree.
+- **`src/hqcnn/circuits.py`:** a torch port of `qsim.py` (float64, GPU, differentiable; any number of RY layers). `qfeatures(X, theta, device='cuda')` raises if CUDA is missing. `THETA_AUDIT` is the original fixed θ (`default_rng(688)`).
+  - It matches PennyLane `default.qubit` to < 1e-6 on 1,000 random (input, θ) pairs for L = 1, 2, 3 (PLAN rule 8), matches the audit's `qsim.qfeatures` to < 1e-6 on real train embeddings, and gradients reach θ (`tests/test_circuits.py`).
+- **`src/hqcnn/metrics.py`:** `eer`, `summary`. **Bug found in the audit's EER:** `roc_curve` with the default `drop_intermediate=True` can skip the FPR=FNR crossing (it returned 0.0 on a toy case whose true EER is 0.25). Fixed: keep every ROC point and average FPR and FNR at the crossing. Measured effect on the Phase 1 sets is ≤ 0.08 pp (largest on 10dB_QDC), so the audit's EERs stand. Tests are in `tests/test_metrics.py`.
+- **`src/hqcnn/results.py`:** `save(name, config, metrics, seed)` writes `results/<name>.json` with the git commit, dirty flag, timestamp and versions, and refuses to overwrite. `run_info()` is printed at the start of each run.
+- **`scripts/phase1_audit.py` → `results/phase1_audit.json`** (36 s). It runs blocks [B] and [C] of `analysis.py` with liblinear solver seeds 0–4.
+  - Untrained real circuit, C=0.5, clean eval: **AUC 0.9914 ± 0.0000, EER 2.64 ± 0.01%, ACC 94.28%, 19–22 non-zero weights, intercept zero** (audit: 0.9916 / 2.64% / 94.27% / 18).
+  - The same model on the 10dB first 2,000 gives AUC 0.8573 and on 10dB+QDC 0.8282, confirming that QDC lowers AUC with the real circuit. Reverb 0.6689, Wiener 0.8432.
+  - Fair sweep at matched sparsity: classical L1 on the raw 160-D input beats the untrained circuit (for example C=0.01: classical AUC 0.9964 / EER 2.75% with 13–17 weights; quantum 0.9781 / 4.37% with 5).
+  - **86/91 audit values reproduced** (inside the seed range, widened by the metric resolution: AUC 1e-3; EER max(0.1, 100/n_bonafide) pp; ACC max(0.1, 100/n) pp). The 5 misses: four non-zero counts off by 1–2 ([B] 19–22 vs 18; classical C=0.008 13–16 vs 17; C=0.02 16–19 vs 15; quantum C=0.5 19–22 vs 18) and classical C=0.01 ACC 93.98% vs 94.13%.
+  - Why: the features are identical, but liblinear L1 visits coordinates in random order, stops at tol=1e-4 after about 14 iterations, and the audit used `random_state=None`. Train row order is identical to the audit's (6 chunks). Spread over 10 seeds: non-zero 19–22, reverb EER 35.17–36.02%.
+  - Block [D] (fits on eval) is deliberately not rerun. Block [A] (`_LiteVQC`) is postponed to Phase 4, where it's needed as a control; it needs `_LiteVQC` from the GitHub repo.
+- **Issues / notes for later:**
+  - **Counting L1 non-zero weights depends on the solver.** For Phase 4's parameter axis, use a tighter `tol`, or a solver that converges fully (e.g. `saga`, tighter tol), or report the spread over seeds. Otherwise the x-axis is noise at the ±2-weight level.
+  - Accuracies here use sklearn's default threshold 0, not tuned. Real runs must take the threshold from dev.
+  - sklearn 1.9 deprecates `penalty=`; use `l1_ratio=1` (verified to give identical coefficients).
+- **Next step:** Phase 2 is a decision point (PLAN §7). Ask the user for the local path of the ASVspoof 2019 LA download, and whether downloading the HuggingFace Wav2Vec2 weights is OK (the 1.9 MB checkpoint probably doesn't contain them). Then run the §4 integrity checks.
