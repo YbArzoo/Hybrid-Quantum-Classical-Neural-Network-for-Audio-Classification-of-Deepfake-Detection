@@ -13,3 +13,4 @@ checkpoints/
 *.wav
 results/raw/
 .pytest_tmp/
+rerun/

@@ -16,7 +16,7 @@ import torch
 from hqcnn.data import load
 from hqcnn.heads import QuantumHead, n_trainable, prepare
 from hqcnn.metrics import eer, summary
-from hqcnn.results import RESULTS, ROOT, run_info, save
+from hqcnn.results import FIGURES, RESULTS, run_info, save
 from hqcnn.train import scores, sweep
 
 SHOTS = [128, 512, 1024, 4096, None]  # None = analytic
@@ -146,7 +146,8 @@ def plot():
     ax.spines[["top", "right"]].set_visible(False)
     ax.legend(fontsize=7.5, frameon=False)
     fig.tight_layout()
-    fig_dir = ROOT / "figures"
+    fig_dir = FIGURES
+    fig_dir.mkdir(parents=True, exist_ok=True)
     for ext in ("pdf", "png"):
         fig.savefig(fig_dir / f"eer_vs_shots.{ext}", dpi=200)
     (fig_dir / "eer_vs_shots.csv").write_text("\n".join(",".join(l) for l in lines) + "\n", encoding="utf-8")

@@ -13,10 +13,10 @@ import torch
 from hqcnn.data import load, read_protocol
 from hqcnn.heads import MLPHead, QuantumHead, prepare
 from hqcnn.metrics import eer
-from hqcnn.results import RESULTS, run_info, save
+from hqcnn.results import RESULTS, ROOT, run_info, save
 from hqcnn.train import scores
 
-sys.path.insert(0, str(RESULTS.parent / "scripts"))
+sys.path.insert(0, str(ROOT / "scripts"))
 from phase4_torch_baselines import CONFIGS, inputs  # noqa: E402
 
 

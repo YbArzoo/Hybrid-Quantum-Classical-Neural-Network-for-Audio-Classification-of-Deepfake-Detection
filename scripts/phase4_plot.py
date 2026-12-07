@@ -12,9 +12,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-from hqcnn.results import ROOT, RESULTS  # noqa: E402
+from hqcnn.results import FIGURES, RESULTS  # noqa: E402
 
-FIG = ROOT / "figures"
+FIG = FIGURES
 YMAX = 6.0  # % EER; points above (L1 fits with ~0-2 weights) are listed in the CSV and noted on the figure
 INK, MUTED = "#1f1f1f", "#6b6b6b"
 SERIES = {  # name: (colour, marker)

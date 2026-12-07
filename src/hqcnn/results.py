@@ -1,5 +1,6 @@
 """Run provenance and the results/*.json writer (PLAN.md rule 3)."""
 import json
+import os
 import platform
 import subprocess
 from datetime import datetime, timezone
@@ -11,7 +12,8 @@ import sklearn
 import torch
 
 ROOT = Path(__file__).resolve().parents[2]
-RESULTS = ROOT / "results"
+OUT = Path(os.environ.get("HQCNN_OUT", ROOT))  # run_all.ps1 points this at rerun/ so a rerun never touches results/
+RESULTS, FIGURES = OUT / "results", OUT / "figures"
 
 
 def _git(*args):
