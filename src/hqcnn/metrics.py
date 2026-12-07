@@ -4,10 +4,15 @@ from sklearn.metrics import roc_auc_score, roc_curve
 
 
 def eer(y, s):
-    """Equal error rate, as in the audit: FPR at the ROC point where |FNR - FPR| is smallest."""
-    fpr, tpr, _ = roc_curve(y, s)
-    i = np.nanargmin(np.abs((1 - tpr) - fpr))
-    return float(fpr[i])
+    """Equal error rate: mean of FPR and FNR at the ROC point where |FNR - FPR| is smallest.
+
+    Keeps every ROC point: the audit's version used roc_curve's default drop_intermediate=True,
+    which can skip the crossing (<= 0.08 pp on the Phase 1 sets, but badly wrong on sparse ROCs).
+    """
+    fpr, tpr, _ = roc_curve(y, s, drop_intermediate=False)
+    fnr = 1 - tpr
+    i = np.nanargmin(np.abs(fnr - fpr))
+    return float((fpr[i] + fnr[i]) / 2)
 
 
 def summary(y, s, pred=None):
