@@ -12,3 +12,4 @@ checkpoints/
 *.flac
 *.wav
 results/raw/
+.pytest_tmp/

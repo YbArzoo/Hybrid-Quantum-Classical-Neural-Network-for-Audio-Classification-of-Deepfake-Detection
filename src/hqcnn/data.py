@@ -27,6 +27,26 @@ SPLITS = {
 }
 NOISY = [k for k in SPLITS if k.startswith("eval_")]
 
+# ASVspoof 2019 LA layout under the folder that holds the three partitions
+LA_PARTS = {"train": ("ASVspoof2019_LA_train", "ASVspoof2019.LA.cm.train.trn.txt"),
+            "dev": ("ASVspoof2019_LA_dev", "ASVspoof2019.LA.cm.dev.trl.txt"),
+            "eval": ("ASVspoof2019_LA_eval", "ASVspoof2019.LA.cm.eval.trl.txt")}
+
+
+def read_protocol(la_root, part):
+    """[(utt_id, attack, label, flac_path)] in protocol order. Line: SPEAKER UTT - ATTACK KEY."""
+    la_root = Path(la_root)
+    audio_dir, proto = LA_PARTS[part]
+    rows = []
+    for line in (la_root / "ASVspoof2019_LA_cm_protocols" / proto).read_text().splitlines():
+        parts = line.split()
+        if not parts:
+            continue
+        assert len(parts) == 5 and parts[4] in ("bonafide", "spoof"), f"{proto}: bad line {line!r}"
+        utt, attack, key = parts[1], parts[3], parts[4]
+        rows.append((utt, attack, int(key == "spoof"), la_root / audio_dir / "flac" / f"{utt}.flac"))
+    return rows
+
 
 def _chunks(folder, prefix):
     """{chunk index: path} for files like <prefix>*_chunk_<i>.<ext>."""
