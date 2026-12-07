@@ -1,0 +1,2867 @@
+{
+  "name": "phase4_l1_curves",
+  "timestamp": "2026-12-07T09:04:52.145281+00:00",
+  "git_commit": "4d6873261c2abfcab45f6a032bf4c90dcf989f13",
+  "git_dirty": false,
+  "env": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "torch": "2.14.1+cu126",
+    "cuda": "12.6",
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "pennylane": "0.45.1",
+    "sklearn": "1.9.1"
+  },
+  "seed": null,
+  "config": {
+    "C_grid": [
+      0.001,
+      0.002,
+      0.005,
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.5,
+      1.0
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "solver": "liblinear L1 (l1_ratio=1), class_weight=balanced, tol=1e-6",
+    "maps": {
+      "raw_scaled": "StandardScaler fit on train",
+      "quantum_untrained": "L=2, theta=U(-0.1,0.1) seeded per run",
+      "rff": "cos(W a + b), W~N(0,1) 8x8 shared, b~U(0,2pi), seeded per run",
+      "lite_vqc": "original _LiteVQC, seed 688 (verified: reproduces the paper's AUC 0.9979)"
+    },
+    "accuracy_threshold": "dev EER threshold"
+  },
+  "metrics": {
+    "raw_scaled": {
+      "curve": [
+        {
+          "C": 0.001,
+          "params_mean": 9.0,
+          "params_min": 9,
+          "params_max": 9,
+          "dev_eer_mean": 0.006324145125467619,
+          "eval_eer_mean": 0.03876970989871688,
+          "eval_eer_std": 0.0,
+          "eval_auc_mean": 0.9935036669304305,
+          "eval_auc_std": 1.2604310251290377e-07,
+          "eval_acc_mean": 0.877100383227817,
+          "eval_acc_std": 0.0,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 8,
+              "trainable_params": 9,
+              "dev_eer": 0.006324145125467619,
+              "dev_eer_threshold": 0.4787508130160001,
+              "auc": 0.9935038857226798,
+              "eer": 0.03876970989871688,
+              "n": 71237,
+              "acc": 0.877100383227817
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 8,
+              "trainable_params": 9,
+              "dev_eer": 0.006324145125467619,
+              "dev_eer_threshold": 0.47866456151730974,
+              "auc": 0.9935036281948377,
+              "eer": 0.03876970989871688,
+              "n": 71237,
+              "acc": 0.877100383227817
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 8,
+              "trainable_params": 9,
+              "dev_eer": 0.006324145125467619,
+              "dev_eer_threshold": 0.47871834925498047,
+              "auc": 0.9935035898849108,
+              "eer": 0.03876970989871688,
+              "n": 71237,
+              "acc": 0.877100383227817
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 8,
+              "trainable_params": 9,
+              "dev_eer": 0.006324145125467619,
+              "dev_eer_threshold": 0.4787369117958167,
+              "auc": 0.9935035771149351,
+              "eer": 0.03876970989871688,
+              "n": 71237,
+              "acc": 0.877100383227817
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 8,
+              "trainable_params": 9,
+              "dev_eer": 0.006324145125467619,
+              "dev_eer_threshold": 0.4787013847416737,
+              "auc": 0.993503653734789,
+              "eer": 0.03876970989871688,
+              "n": 71237,
+              "acc": 0.877100383227817
+            }
+          ]
+        },
+        {
+          "C": 0.002,
+          "params_mean": 9.0,
+          "params_min": 9,
+          "params_max": 9,
+          "dev_eer_mean": 0.005881231767361267,
+          "eval_eer_mean": 0.036038812297767495,
+          "eval_eer_std": 3.500309911261995e-06,
+          "eval_auc_mean": 0.9945445012474246,
+          "eval_auc_std": 1.3768990976965297e-07,
+          "eval_acc_mean": 0.8794559007257465,
+          "eval_acc_std": 6.277827470280642e-06,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 8,
+              "trainable_params": 9,
+              "dev_eer": 0.005881231767361267,
+              "dev_eer_threshold": 0.8696884631917388,
+              "auc": 0.9945444322895559,
+              "eer": 0.03604037768394828,
+              "n": 71237,
+              "acc": 0.8794587082555414
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 8,
+              "trainable_params": 9,
+              "dev_eer": 0.005881231767361267,
+              "dev_eer_threshold": 0.8697670653518954,
+              "auc": 0.9945443067181287,
+              "eer": 0.03604037768394828,
+              "n": 71237,
+              "acc": 0.8794587082555414
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 8,
+              "trainable_params": 9,
+              "dev_eer": 0.005881231767361267,
+              "dev_eer_threshold": 0.8696922263670659,
+              "auc": 0.9945445557326539,
+              "eer": 0.03603255075304438,
+              "n": 71237,
+              "acc": 0.8794587082555414
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 8,
+              "trainable_params": 9,
+              "dev_eer": 0.005881231767361267,
+              "dev_eer_threshold": 0.8697386986071993,
+              "auc": 0.9945446706624346,
+              "eer": 0.03604037768394828,
+              "n": 71237,
+              "acc": 0.8794587082555414
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 8,
+              "trainable_params": 9,
+              "dev_eer": 0.005881231767361267,
+              "dev_eer_threshold": 0.8697285800304981,
+              "auc": 0.9945445408343487,
+              "eer": 0.03604037768394828,
+              "n": 71237,
+              "acc": 0.8794446706065668
+            }
+          ]
+        },
+        {
+          "C": 0.005,
+          "params_mean": 12.0,
+          "params_min": 12,
+          "params_max": 12,
+          "dev_eer_mean": 0.005572871692354996,
+          "eval_eer_mean": 0.031542849727757935,
+          "eval_eer_std": 0.0,
+          "eval_auc_mean": 0.9955969651812355,
+          "eval_auc_std": 1.4731206114278201e-07,
+          "eval_acc_mean": 0.8835998147030335,
+          "eval_acc_std": 0.0,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 11,
+              "trainable_params": 12,
+              "dev_eer": 0.005572871692354996,
+              "dev_eer_threshold": 1.3712662588324749,
+              "auc": 0.99559679321223,
+              "eer": 0.031542849727757935,
+              "n": 71237,
+              "acc": 0.8835998147030335
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 11,
+              "trainable_params": 12,
+              "dev_eer": 0.005572871692354996,
+              "dev_eer_threshold": 1.3712288093416667,
+              "auc": 0.9955971890814748,
+              "eer": 0.031542849727757935,
+              "n": 71237,
+              "acc": 0.8835998147030335
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 11,
+              "trainable_params": 12,
+              "dev_eer": 0.005572871692354996,
+              "dev_eer_threshold": 1.3712692866682206,
+              "auc": 0.9955969996601697,
+              "eer": 0.031542849727757935,
+              "n": 71237,
+              "acc": 0.8835998147030335
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 11,
+              "trainable_params": 12,
+              "dev_eer": 0.005572871692354996,
+              "dev_eer_threshold": 1.3710636251067965,
+              "auc": 0.9955968889870475,
+              "eer": 0.031542849727757935,
+              "n": 71237,
+              "acc": 0.8835998147030335
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 11,
+              "trainable_params": 12,
+              "dev_eer": 0.005572871692354996,
+              "dev_eer_threshold": 1.371148355181079,
+              "auc": 0.9955969549652549,
+              "eer": 0.031542849727757935,
+              "n": 71237,
+              "acc": 0.8835998147030335
+            }
+          ]
+        },
+        {
+          "C": 0.01,
+          "params_mean": 14.0,
+          "params_min": 14,
+          "params_max": 14,
+          "dev_eer_mean": 0.005107532787065296,
+          "eval_eer_mean": 0.027896211852704033,
+          "eval_eer_std": 7.000619822499165e-06,
+          "eval_auc_mean": 0.9963800771268219,
+          "eval_auc_std": 5.536389520915546e-07,
+          "eval_acc_mean": 0.8956385024636073,
+          "eval_acc_std": 1.8833482410792273e-05,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 13,
+              "trainable_params": 14,
+              "dev_eer": 0.005107532787065296,
+              "dev_eer_threshold": 1.582164102422599,
+              "auc": 0.9963804334091422,
+              "eer": 0.027899342625065583,
+              "n": 71237,
+              "acc": 0.8956300798742227
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 13,
+              "trainable_params": 14,
+              "dev_eer": 0.005107532787065296,
+              "dev_eer_threshold": 1.5822176497855338,
+              "auc": 0.9963803504043005,
+              "eer": 0.027899342625065583,
+              "n": 71237,
+              "acc": 0.8956300798742227
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 13,
+              "trainable_params": 14,
+              "dev_eer": 0.005107532787065296,
+              "dev_eer_threshold": 1.5819093547906766,
+              "auc": 0.9963791010750169,
+              "eer": 0.027883688763257843,
+              "n": 71237,
+              "acc": 0.8956721928211463
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 13,
+              "trainable_params": 14,
+              "dev_eer": 0.005107532787065296,
+              "dev_eer_threshold": 1.582044923158214,
+              "auc": 0.9963803269926786,
+              "eer": 0.027899342625065583,
+              "n": 71237,
+              "acc": 0.8956300798742227
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 13,
+              "trainable_params": 14,
+              "dev_eer": 0.005107532787065296,
+              "dev_eer_threshold": 1.582118768045652,
+              "auc": 0.9963801737529709,
+              "eer": 0.027899342625065583,
+              "n": 71237,
+              "acc": 0.8956300798742227
+            }
+          ]
+        },
+        {
+          "C": 0.02,
+          "params_mean": 13.0,
+          "params_min": 13,
+          "params_max": 13,
+          "dev_eer_mean": 0.004709470523325694,
+          "eval_eer_mean": 0.025292779891953644,
+          "eval_eer_std": 0.0,
+          "eval_auc_mean": 0.996898530901564,
+          "eval_auc_std": 1.7437807111626963e-06,
+          "eval_acc_mean": 0.9034293976444825,
+          "eval_acc_std": 8.399160717971494e-05,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 12,
+              "trainable_params": 13,
+              "dev_eer": 0.004709470523325694,
+              "dev_eer_threshold": 1.8829425036616132,
+              "auc": 0.9968982516647632,
+              "eer": 0.025292779891953644,
+              "n": 71237,
+              "acc": 0.9034209750550978
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 12,
+              "trainable_params": 13,
+              "dev_eer": 0.004709470523325694,
+              "dev_eer_threshold": 1.8839760349045953,
+              "auc": 0.996896989565504,
+              "eer": 0.025292779891953644,
+              "n": 71237,
+              "acc": 0.9033648244591995
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 12,
+              "trainable_params": 13,
+              "dev_eer": 0.004709470523325694,
+              "dev_eer_threshold": 1.8813498401829993,
+              "auc": 0.9968995967688641,
+              "eer": 0.025292779891953644,
+              "n": 71237,
+              "acc": 0.9034490503530469
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 12,
+              "trainable_params": 13,
+              "dev_eer": 0.004709470523325694,
+              "dev_eer_threshold": 1.8787705312740344,
+              "auc": 0.9969009440012945,
+              "eer": 0.025292779891953644,
+              "n": 71237,
+              "acc": 0.9035613515448433
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 12,
+              "trainable_params": 13,
+              "dev_eer": 0.004709470523325694,
+              "dev_eer_threshold": 1.8844879848723104,
+              "auc": 0.996896872507394,
+              "eer": 0.025292779891953644,
+              "n": 71237,
+              "acc": 0.9033507868102251
+            }
+          ]
+        },
+        {
+          "C": 0.05,
+          "params_mean": 12.0,
+          "params_min": 12,
+          "params_max": 12,
+          "dev_eer_mean": 0.004333833806769383,
+          "eval_eer_mean": 0.02476726346934998,
+          "eval_eer_std": 4.286986612068872e-06,
+          "eval_auc_mean": 0.9969615950006055,
+          "eval_auc_std": 3.372330178471117e-06,
+          "eval_acc_mean": 0.9097912601597485,
+          "eval_acc_std": 5.3821158983898575e-05,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 11,
+              "trainable_params": 12,
+              "dev_eer": 0.004333833806769383,
+              "dev_eer_threshold": 2.300204174957355,
+              "auc": 0.9969577959328522,
+              "eer": 0.024762567310807677,
+              "n": 71237,
+              "acc": 0.9097238794446706
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 11,
+              "trainable_params": 12,
+              "dev_eer": 0.004333833806769383,
+              "dev_eer_threshold": 2.3003102156301907,
+              "auc": 0.9969664624896544,
+              "eer": 0.02477039424171152,
+              "n": 71237,
+              "acc": 0.9098642559344161
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 11,
+              "trainable_params": 12,
+              "dev_eer": 0.004333833806769383,
+              "dev_eer_threshold": 2.2984896546417932,
+              "auc": 0.996961162949763,
+              "eer": 0.024762567310807677,
+              "n": 71237,
+              "acc": 0.9098221429874924
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 11,
+              "trainable_params": 12,
+              "dev_eer": 0.004333833806769383,
+              "dev_eer_threshold": 2.2994574282825306,
+              "auc": 0.9969594092064414,
+              "eer": 0.02477039424171152,
+              "n": 71237,
+              "acc": 0.9097659923915943
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 11,
+              "trainable_params": 12,
+              "dev_eer": 0.004333833806769383,
+              "dev_eer_threshold": 2.3024556606027646,
+              "auc": 0.9969631444243168,
+              "eer": 0.02477039424171152,
+              "n": 71237,
+              "acc": 0.9097800300405688
+            }
+          ]
+        },
+        {
+          "C": 0.1,
+          "params_mean": 15.0,
+          "params_min": 15,
+          "params_max": 15,
+          "dev_eer_mean": 0.004293467821839358,
+          "eval_eer_mean": 0.02433947034951063,
+          "eval_eer_std": 0.0,
+          "eval_auc_mean": 0.9971121874923581,
+          "eval_auc_std": 4.424555466217213e-07,
+          "eval_acc_mean": 0.9139323666072408,
+          "eval_acc_std": 3.8952895055961546e-05,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 14,
+              "trainable_params": 15,
+              "dev_eer": 0.004288982712402689,
+              "dev_eer_threshold": 2.582096253682951,
+              "auc": 0.9971129277252795,
+              "eer": 0.02433947034951063,
+              "n": 71237,
+              "acc": 0.9139632494349846
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 14,
+              "trainable_params": 15,
+              "dev_eer": 0.004288982712402689,
+              "dev_eer_threshold": 2.582058867859689,
+              "auc": 0.9971118678173011,
+              "eer": 0.02433947034951063,
+              "n": 71237,
+              "acc": 0.9139492117860101
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 14,
+              "trainable_params": 15,
+              "dev_eer": 0.004288982712402689,
+              "dev_eer_threshold": 2.583188217134645,
+              "auc": 0.9971120274419966,
+              "eer": 0.02433947034951063,
+              "n": 71237,
+              "acc": 0.9139492117860101
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 14,
+              "trainable_params": 15,
+              "dev_eer": 0.004288982712402689,
+              "dev_eer_threshold": 2.5845718357162477,
+              "auc": 0.9971118656889717,
+              "eer": 0.02433947034951063,
+              "n": 71237,
+              "acc": 0.9139351741370355
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 14,
+              "trainable_params": 15,
+              "dev_eer": 0.004311408259586036,
+              "dev_eer_threshold": 2.5874570560617833,
+              "auc": 0.9971122487882409,
+              "eer": 0.02433947034951063,
+              "n": 71237,
+              "acc": 0.9138649858921628
+            }
+          ]
+        },
+        {
+          "C": 0.2,
+          "params_mean": 15.0,
+          "params_min": 15,
+          "params_max": 15,
+          "dev_eer_mean": 0.004311408259586036,
+          "eval_eer_mean": 0.022994371569385934,
+          "eval_eer_std": 0.0,
+          "eval_auc_mean": 0.9974021285123099,
+          "eval_auc_std": 3.0578988872882654e-07,
+          "eval_acc_mean": 0.9159425579403961,
+          "eval_acc_std": 1.71925385879915e-05,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 14,
+              "trainable_params": 15,
+              "dev_eer": 0.004311408259586036,
+              "dev_eer_threshold": 2.9862884745652503,
+              "auc": 0.9974023741215081,
+              "eer": 0.022994371569385934,
+              "n": 71237,
+              "acc": 0.9159425579403961
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 14,
+              "trainable_params": 15,
+              "dev_eer": 0.004311408259586036,
+              "dev_eer_threshold": 2.985416474163041,
+              "auc": 0.9974024081747765,
+              "eer": 0.022994371569385934,
+              "n": 71237,
+              "acc": 0.9159706332383453
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 14,
+              "trainable_params": 15,
+              "dev_eer": 0.004311408259586036,
+              "dev_eer_threshold": 2.986938412109513,
+              "auc": 0.9974021059520196,
+              "eer": 0.022994371569385934,
+              "n": 71237,
+              "acc": 0.9159285202914216
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 14,
+              "trainable_params": 15,
+              "dev_eer": 0.004311408259586036,
+              "dev_eer_threshold": 2.9863960030989167,
+              "auc": 0.9974021102086781,
+              "eer": 0.022994371569385934,
+              "n": 71237,
+              "acc": 0.9159425579403961
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 14,
+              "trainable_params": 15,
+              "dev_eer": 0.004311408259586036,
+              "dev_eer_threshold": 2.986337020385409,
+              "auc": 0.9974016441045673,
+              "eer": 0.022994371569385934,
+              "n": 71237,
+              "acc": 0.9159285202914216
+            }
+          ]
+        },
+        {
+          "C": 0.5,
+          "params_mean": 21.6,
+          "params_min": 21,
+          "params_max": 22,
+          "dev_eer_mean": 0.004266557165219342,
+          "eval_eer_mean": 0.022757240358035218,
+          "eval_eer_std": 4.7345625618392617e-05,
+          "eval_auc_mean": 0.9974108550879979,
+          "eval_auc_std": 5.432357743711324e-07,
+          "eval_acc_mean": 0.9152434830214634,
+          "eval_acc_std": 4.019770923332919e-05,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 21,
+              "trainable_params": 22,
+              "dev_eer": 0.004266557165219342,
+              "dev_eer_threshold": 3.6579257567418786,
+              "auc": 0.9974109470318224,
+              "eer": 0.02272535181336103,
+              "n": 71237,
+              "acc": 0.9152406754916687
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 20,
+              "trainable_params": 21,
+              "dev_eer": 0.004266557165219342,
+              "dev_eer_threshold": 3.658810462839786,
+              "auc": 0.9974101723199669,
+              "eer": 0.02280898664049842,
+              "n": 71237,
+              "acc": 0.9152126001937195
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 21,
+              "trainable_params": 22,
+              "dev_eer": 0.004266557165219342,
+              "dev_eer_threshold": 3.6561207373845557,
+              "auc": 0.9974116727921046,
+              "eer": 0.022717524882457187,
+              "n": 71237,
+              "acc": 0.9153108637365414
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 20,
+              "trainable_params": 21,
+              "dev_eer": 0.004266557165219342,
+              "dev_eer_threshold": 3.658382001794667,
+              "auc": 0.9974106660923584,
+              "eer": 0.02280898664049842,
+              "n": 71237,
+              "acc": 0.9152406754916687
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 21,
+              "trainable_params": 22,
+              "dev_eer": 0.004266557165219342,
+              "dev_eer_threshold": 3.6595476331911803,
+              "auc": 0.9974108172037367,
+              "eer": 0.02272535181336103,
+              "n": 71237,
+              "acc": 0.9152126001937195
+            }
+          ]
+        },
+        {
+          "C": 1.0,
+          "params_mean": 33.0,
+          "params_min": 33,
+          "params_max": 33,
+          "dev_eer_mean": 0.004378684901136076,
+          "eval_eer_mean": 0.022325735644775566,
+          "eval_eer_std": 0.0,
+          "eval_auc_mean": 0.9974780264368718,
+          "eval_auc_std": 7.335122498900649e-07,
+          "eval_acc_mean": 0.91426365512304,
+          "eval_acc_std": 0.00020039942361125182,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 32,
+              "trainable_params": 33,
+              "dev_eer": 0.004333833806769383,
+              "dev_eer_threshold": 4.217136583842681,
+              "auc": 0.9974788066823836,
+              "eer": 0.022325735644775566,
+              "n": 71237,
+              "acc": 0.9145247553939666
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 32,
+              "trainable_params": 33,
+              "dev_eer": 0.004378684901136076,
+              "dev_eer_threshold": 4.22920335285928,
+              "auc": 0.9974786598276637,
+              "eer": 0.022325735644775566,
+              "n": 71237,
+              "acc": 0.9143422659572975
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 32,
+              "trainable_params": 33,
+              "dev_eer": 0.004401110448319423,
+              "dev_eer_threshold": 4.239279983137534,
+              "auc": 0.9974770550673914,
+              "eer": 0.022325735644775566,
+              "n": 71237,
+              "acc": 0.9140474753288319
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 32,
+              "trainable_params": 33,
+              "dev_eer": 0.004401110448319423,
+              "dev_eer_threshold": 4.23992166428061,
+              "auc": 0.9974775807647219,
+              "eer": 0.022325735644775566,
+              "n": 71237,
+              "acc": 0.914075550626781
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 32,
+              "trainable_params": 33,
+              "dev_eer": 0.004378684901136076,
+              "dev_eer_threshold": 4.224404254745654,
+              "auc": 0.9974780298421986,
+              "eer": 0.022325735644775566,
+              "n": 71237,
+              "acc": 0.9143282283083229
+            }
+          ]
+        }
+      ],
+      "dev_selected_C": 0.5
+    },
+    "quantum_untrained": {
+      "curve": [
+        {
+          "C": 0.001,
+          "params_mean": 2.8,
+          "params_min": 2,
+          "params_max": 4,
+          "dev_eer_mean": 0.017192931242216193,
+          "eval_eer_mean": 0.032639278772207715,
+          "eval_eer_std": 0.004543451994073228,
+          "eval_auc_mean": 0.9857204863887915,
+          "eval_auc_std": 0.0038021399405381824,
+          "eval_acc_mean": 0.9165321391973272,
+          "eval_acc_std": 0.01887070192372237,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 2,
+              "trainable_params": 2,
+              "dev_eer": 0.01806418311300675,
+              "dev_eer_threshold": 0.5989589399684081,
+              "auc": 0.9891180056635268,
+              "eer": 0.028698574962236517,
+              "n": 71237,
+              "acc": 0.903070033830734
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 2,
+              "trainable_params": 2,
+              "dev_eer": 0.013730349306237368,
+              "dev_eer_threshold": 0.4218920048737436,
+              "auc": 0.9880814518423681,
+              "eer": 0.030328347360193852,
+              "n": 71237,
+              "acc": 0.8982410825834889
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 3,
+              "trainable_params": 3,
+              "dev_eer": 0.018439819829563005,
+              "dev_eer_threshold": 0.3551009324504276,
+              "auc": 0.9838833968416147,
+              "eer": 0.035332607104818586,
+              "n": 71237,
+              "acc": 0.9407049707315018
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 3,
+              "trainable_params": 3,
+              "dev_eer": 0.01806418311300675,
+              "dev_eer_threshold": 0.3758338771343369,
+              "auc": 0.987609737455473,
+              "eer": 0.029513461161215185,
+              "n": 71237,
+              "acc": 0.9081657004084955
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 4,
+              "trainable_params": 4,
+              "dev_eer": 0.017666120849267095,
+              "dev_eer_threshold": 0.4296123477445045,
+              "auc": 0.9799098401409754,
+              "eer": 0.03932340327257443,
+              "n": 71237,
+              "acc": 0.9324789084324158
+            }
+          ]
+        },
+        {
+          "C": 0.002,
+          "params_mean": 3.8,
+          "params_min": 2,
+          "params_max": 5,
+          "dev_eer_mean": 0.014137381788850354,
+          "eval_eer_mean": 0.03136158013635397,
+          "eval_eer_std": 0.0024799123298203827,
+          "eval_auc_mean": 0.9871014962559176,
+          "eval_auc_std": 0.0020942968813029176,
+          "eval_acc_mean": 0.9067282451535018,
+          "eval_acc_std": 0.009106029320953262,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 3,
+              "trainable_params": 3,
+              "dev_eer": 0.0153001728140126,
+              "dev_eer_threshold": 0.9141573981950735,
+              "auc": 0.9900141387041979,
+              "eer": 0.028829171374797076,
+              "n": 71237,
+              "acc": 0.9048387776015273
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 2,
+              "trainable_params": 2,
+              "dev_eer": 0.014128411569977028,
+              "dev_eer_threshold": 0.6717463932548913,
+              "auc": 0.9881079410285079,
+              "eer": 0.030197750947633294,
+              "n": 71237,
+              "acc": 0.8971742212614231
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 5,
+              "trainable_params": 5,
+              "dev_eer": 0.011033615648793259,
+              "dev_eer_threshold": 0.6915347803953076,
+              "auc": 0.9852789146780676,
+              "eer": 0.03442625914779868,
+              "n": 71237,
+              "acc": 0.9160688967811671
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 4,
+              "trainable_params": 4,
+              "dev_eer": 0.01806418311300675,
+              "dev_eer_threshold": 0.6195042427333297,
+              "auc": 0.9871776163780557,
+              "eer": 0.029774653986336247,
+              "n": 71237,
+              "acc": 0.8991956427137583
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 5,
+              "trainable_params": 5,
+              "dev_eer": 0.012160525798462137,
+              "dev_eer_threshold": 0.8919334209329264,
+              "auc": 0.9849288704907593,
+              "eer": 0.03358006522520458,
+              "n": 71237,
+              "acc": 0.9163636874096326
+            }
+          ]
+        },
+        {
+          "C": 0.005,
+          "params_mean": 4.4,
+          "params_min": 3,
+          "params_max": 6,
+          "dev_eer_mean": 0.012165010907898805,
+          "eval_eer_mean": 0.031247710689220904,
+          "eval_eer_std": 0.0020927226838224735,
+          "eval_auc_mean": 0.9871749815064149,
+          "eval_auc_std": 0.002176380842944774,
+          "eval_acc_mean": 0.8962196611311539,
+          "eval_acc_std": 0.008547181984904183,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 3,
+              "trainable_params": 3,
+              "dev_eer": 0.012956650325941399,
+              "dev_eer_threshold": 1.2362573477872216,
+              "auc": 0.9904443208736469,
+              "eer": 0.028983248580069162,
+              "n": 71237,
+              "acc": 0.9085166416328593
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 3,
+              "trainable_params": 3,
+              "dev_eer": 0.013730349306237368,
+              "dev_eer_threshold": 1.0256113406320755,
+              "auc": 0.9881027628033849,
+              "eer": 0.03003584681145731,
+              "n": 71237,
+              "acc": 0.8957844940129427
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 6,
+              "trainable_params": 6,
+              "dev_eer": 0.009817003310390992,
+              "dev_eer_threshold": 1.0339351580733664,
+              "auc": 0.984811754915818,
+              "eer": 0.03454902862945534,
+              "n": 71237,
+              "acc": 0.8843718853966338
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 5,
+              "trainable_params": 5,
+              "dev_eer": 0.013730349306237368,
+              "dev_eer_threshold": 0.9640905891952072,
+              "auc": 0.9860023465681573,
+              "eer": 0.03127382997173303,
+              "n": 71237,
+              "acc": 0.896682903547314
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 5,
+              "trainable_params": 5,
+              "dev_eer": 0.010590702290686906,
+              "dev_eer_threshold": 1.245826813542593,
+              "auc": 0.9865137223710669,
+              "eer": 0.03139659945338969,
+              "n": 71237,
+              "acc": 0.8957423810660191
+            }
+          ]
+        },
+        {
+          "C": 0.01,
+          "params_mean": 5.0,
+          "params_min": 3,
+          "params_max": 6,
+          "dev_eer_mean": 0.011625664176409995,
+          "eval_eer_mean": 0.031205937544901106,
+          "eval_eer_std": 0.0016742160206517896,
+          "eval_auc_mean": 0.9872223091644731,
+          "eval_auc_std": 0.0022080734224485506,
+          "eval_acc_mean": 0.8921290902199701,
+          "eval_acc_std": 0.009830151735147523,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 3,
+              "trainable_params": 3,
+              "dev_eer": 0.013001501420308148,
+              "dev_eer_threshold": 1.4969634566037482,
+              "auc": 0.9905461976109887,
+              "eer": 0.029505634230311342,
+              "n": 71237,
+              "acc": 0.9078568721310555
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 4,
+              "trainable_params": 4,
+              "dev_eer": 0.012160525798462137,
+              "dev_eer_threshold": 1.485046046741855,
+              "auc": 0.9881901839283003,
+              "eer": 0.030043673742361207,
+              "n": 71237,
+              "acc": 0.8888779707174642
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 6,
+              "trainable_params": 6,
+              "dev_eer": 0.009817003310390992,
+              "dev_eer_threshold": 1.3147573709699958,
+              "auc": 0.985388595998856,
+              "eer": 0.033718488568668985,
+              "n": 71237,
+              "acc": 0.8808203602060727
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 6,
+              "trainable_params": 6,
+              "dev_eer": 0.012558588062201795,
+              "dev_eer_threshold": 1.2632411428988726,
+              "auc": 0.9852403472232998,
+              "eer": 0.03192681203453571,
+              "n": 71237,
+              "acc": 0.8914328228308322
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 6,
+              "trainable_params": 6,
+              "dev_eer": 0.010590702290686906,
+              "dev_eer_threshold": 1.509353071490447,
+              "auc": 0.9867462210609208,
+              "eer": 0.030835079148628295,
+              "n": 71237,
+              "acc": 0.891657425214425
+            }
+          ]
+        },
+        {
+          "C": 0.02,
+          "params_mean": 5.6,
+          "params_min": 4,
+          "params_max": 7,
+          "dev_eer_mean": 0.01090915210167861,
+          "eval_eer_mean": 0.03120173366891978,
+          "eval_eer_std": 0.0014003256407250715,
+          "eval_auc_mean": 0.9872654355005451,
+          "eval_auc_std": 0.002159515280388257,
+          "eval_acc_mean": 0.8892597947695722,
+          "eval_acc_std": 0.009658006552083372,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 4,
+              "trainable_params": 4,
+              "dev_eer": 0.011784889081905826,
+              "dev_eer_threshold": 1.695278114750511,
+              "auc": 0.9906453437018725,
+              "eer": 0.02965971143558343,
+              "n": 71237,
+              "acc": 0.9052879823687129
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 4,
+              "trainable_params": 4,
+              "dev_eer": 0.011341975723799472,
+              "dev_eer_threshold": 1.8841853573555138,
+              "auc": 0.9881007962271363,
+              "eer": 0.030328347360193852,
+              "n": 71237,
+              "acc": 0.8849333913556158
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 6,
+              "trainable_params": 6,
+              "dev_eer": 0.010215065574130593,
+              "dev_eer_threshold": 1.6482785801158495,
+              "auc": 0.9856689118625008,
+              "eer": 0.03334235319279505,
+              "n": 71237,
+              "acc": 0.8795710094473378
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 7,
+              "trainable_params": 7,
+              "dev_eer": 0.011784889081905826,
+              "dev_eer_threshold": 1.5970154461856265,
+              "auc": 0.9854294620492392,
+              "eer": 0.031542849727757935,
+              "n": 71237,
+              "acc": 0.8873619046282128
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 7,
+              "trainable_params": 7,
+              "dev_eer": 0.009418941046651332,
+              "dev_eer_threshold": 1.8802642026600167,
+              "auc": 0.9864826636619766,
+              "eer": 0.03113540662826863,
+              "n": 71237,
+              "acc": 0.8891446860479807
+            }
+          ]
+        },
+        {
+          "C": 0.05,
+          "params_mean": 7.4,
+          "params_min": 5,
+          "params_max": 10,
+          "dev_eer_mean": 0.010285707808005208,
+          "eval_eer_mean": 0.031009506374250408,
+          "eval_eer_std": 0.000638287725936041,
+          "eval_auc_mean": 0.9874546903705508,
+          "eval_auc_std": 0.0016349479022897252,
+          "eval_acc_mean": 0.8846217555483807,
+          "eval_acc_std": 0.00595045988748341,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 7,
+              "trainable_params": 7,
+              "dev_eer": 0.010192640026947246,
+              "dev_eer_threshold": 2.05647547184778,
+              "auc": 0.9901397335429653,
+              "eer": 0.03088986766495525,
+              "n": 71237,
+              "acc": 0.8934963572300911
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 5,
+              "trainable_params": 5,
+              "dev_eer": 0.009817003310390992,
+              "dev_eer_threshold": 2.505155483998209,
+              "auc": 0.9878654860143121,
+              "eer": 0.03086638687224372,
+              "n": 71237,
+              "acc": 0.8808063225570981
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 7,
+              "trainable_params": 7,
+              "dev_eer": 0.009817003310390992,
+              "dev_eer_threshold": 2.177648542342915,
+              "auc": 0.9862851504487231,
+              "eer": 0.03210437003251938,
+              "n": 71237,
+              "acc": 0.8785743363701447
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 10,
+              "trainable_params": 10,
+              "dev_eer": 0.011386826818166221,
+              "dev_eer_threshold": 2.3564887916218646,
+              "auc": 0.9867046973567917,
+              "eer": 0.03043546298004283,
+              "n": 71237,
+              "acc": 0.8874882434689838
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 8,
+              "trainable_params": 8,
+              "dev_eer": 0.010215065574130593,
+              "dev_eer_threshold": 2.695085451021103,
+              "auc": 0.9862783844899622,
+              "eer": 0.030751444321490847,
+              "n": 71237,
+              "acc": 0.882743518115586
+            }
+          ]
+        },
+        {
+          "C": 0.1,
+          "params_mean": 9.4,
+          "params_min": 7,
+          "params_max": 11,
+          "dev_eer_mean": 0.010108542464762667,
+          "eval_eer_mean": 0.030043673742361186,
+          "eval_eer_std": 0.0011158563329382496,
+          "eval_auc_mean": 0.9884720879512491,
+          "eval_auc_std": 0.0010592312461051173,
+          "eval_acc_mean": 0.8815643556017239,
+          "eval_acc_std": 0.0050650241896281825,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 9,
+              "trainable_params": 9,
+              "dev_eer": 0.009418941046651332,
+              "dev_eer_threshold": 2.588840021349932,
+              "auc": 0.9900176781157799,
+              "eer": 0.030589540185314918,
+              "n": 71237,
+              "acc": 0.8832067605317462
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 7,
+              "trainable_params": 7,
+              "dev_eer": 0.009418941046651332,
+              "dev_eer_threshold": 3.033988215260817,
+              "auc": 0.9876598447115625,
+              "eer": 0.03127382997173303,
+              "n": 71237,
+              "acc": 0.8793885200106686
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 10,
+              "trainable_params": 10,
+              "dev_eer": 0.010590702290686906,
+              "dev_eer_threshold": 2.7516817078000226,
+              "auc": 0.9879776787636433,
+              "eer": 0.030573886323507177,
+              "n": 71237,
+              "acc": 0.8753456771059983
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 11,
+              "trainable_params": 11,
+              "dev_eer": 0.010590702290686906,
+              "dev_eer_threshold": 2.9665545293797626,
+              "auc": 0.989116264690181,
+              "eer": 0.02855232468786827,
+              "n": 71237,
+              "acc": 0.8890464225051589
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 10,
+              "trainable_params": 10,
+              "dev_eer": 0.010523425649136865,
+              "dev_eer_threshold": 3.315105894015797,
+              "auc": 0.9875889734750792,
+              "eer": 0.02922878754338254,
+              "n": 71237,
+              "acc": 0.8808343978550472
+            }
+          ]
+        },
+        {
+          "C": 0.2,
+          "params_mean": 14.6,
+          "params_min": 12,
+          "params_max": 18,
+          "dev_eer_mean": 0.009202529235590907,
+          "eval_eer_mean": 0.02817256625707183,
+          "eval_eer_std": 0.0011052412780934284,
+          "eval_auc_mean": 0.9908244043003233,
+          "eval_auc_std": 0.0006780349326130832,
+          "eval_acc_mean": 0.8836278900009826,
+          "eval_acc_std": 0.0073182277636274695,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 12,
+              "trainable_params": 12,
+              "dev_eer": 0.007938819727609544,
+              "dev_eer_threshold": 2.9326386862762073,
+              "auc": 0.9914421369736959,
+              "eer": 0.02991307732980065,
+              "n": 71237,
+              "acc": 0.8879795611830931
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 15,
+              "trainable_params": 15,
+              "dev_eer": 0.009418941046651332,
+              "dev_eer_threshold": 3.6173555214623803,
+              "auc": 0.98985733830162,
+              "eer": 0.028583632411483696,
+              "n": 71237,
+              "acc": 0.8771565338237152
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 18,
+              "trainable_params": 18,
+              "dev_eer": 0.009817003310390992,
+              "dev_eer_threshold": 3.2464066757851624,
+              "auc": 0.9911518520157332,
+              "eer": 0.027721784627081913,
+              "n": 71237,
+              "acc": 0.8760896725016494
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 12,
+              "trainable_params": 12,
+              "dev_eer": 0.009817003310390992,
+              "dev_eer_threshold": 3.4885391775276497,
+              "auc": 0.9912906786775949,
+              "eer": 0.02718374511503205,
+              "n": 71237,
+              "acc": 0.8934542442831674
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 16,
+              "trainable_params": 16,
+              "dev_eer": 0.009020878782911674,
+              "dev_eer_threshold": 3.6395421447500733,
+              "auc": 0.9903800155329727,
+              "eer": 0.02746059180196085,
+              "n": 71237,
+              "acc": 0.883459438213288
+            }
+          ]
+        },
+        {
+          "C": 0.5,
+          "params_mean": 22.6,
+          "params_min": 21,
+          "params_max": 24,
+          "dev_eer_mean": 0.008570114723044133,
+          "eval_eer_mean": 0.027459026415780057,
+          "eval_eer_std": 0.0009473013833724462,
+          "eval_auc_mean": 0.9935397012476969,
+          "eval_auc_std": 0.000719948812937463,
+          "eval_acc_mean": 0.8966042927130564,
+          "eval_acc_std": 0.005442957875817609,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 22,
+              "trainable_params": 22,
+              "dev_eer": 0.007916394180426141,
+              "dev_eer_threshold": 3.7250294788970093,
+              "auc": 0.9945104088177874,
+              "eer": 0.028805690582085493,
+              "n": 71237,
+              "acc": 0.8989710403301655
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 23,
+              "trainable_params": 23,
+              "dev_eer": 0.008645242066355419,
+              "dev_eer_threshold": 3.9477896161995263,
+              "auc": 0.9931093871218329,
+              "eer": 0.027329995389400293,
+              "n": 71237,
+              "acc": 0.8906747897862066
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 24,
+              "trainable_params": 24,
+              "dev_eer": 0.008247179802615759,
+              "dev_eer_threshold": 3.7333338521618424,
+              "auc": 0.9940305408014449,
+              "eer": 0.027045321771567647,
+              "n": 71237,
+              "acc": 0.8935805831239384
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 21,
+              "trainable_params": 21,
+              "dev_eer": 0.009020878782911674,
+              "dev_eer_threshold": 3.8978661621783255,
+              "auc": 0.9933183784148591,
+              "eer": 0.026261743296204402,
+              "n": 71237,
+              "acc": 0.9047405140587055
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 23,
+              "trainable_params": 23,
+              "dev_eer": 0.009020878782911674,
+              "dev_eer_threshold": 4.001511156199721,
+              "auc": 0.9927297910825599,
+              "eer": 0.027852381039642472,
+              "n": 71237,
+              "acc": 0.8950545362662661
+            }
+          ]
+        },
+        {
+          "C": 1.0,
+          "params_mean": 25.6,
+          "params_min": 24,
+          "params_max": 27,
+          "dev_eer_mean": 0.009330358375030073,
+          "eval_eer_mean": 0.026965398537850554,
+          "eval_eer_std": 0.0011667075024502317,
+          "eval_auc_mean": 0.9951003689224679,
+          "eval_auc_std": 0.0005897239774154571,
+          "eval_acc_mean": 0.9052458694217893,
+          "eval_acc_std": 0.003686560307292442,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 24,
+              "trainable_params": 24,
+              "dev_eer": 0.007849117538876101,
+              "dev_eer_threshold": 4.150464500933005,
+              "auc": 0.9955454025735885,
+              "eer": 0.027982977452202976,
+              "n": 71237,
+              "acc": 0.9074918932577172
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 26,
+              "trainable_params": 26,
+              "dev_eer": 0.009817003310390992,
+              "dev_eer_threshold": 4.3452375178018965,
+              "auc": 0.9948381523709662,
+              "eer": 0.02649945532861394,
+              "n": 71237,
+              "acc": 0.9025927537655993
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 25,
+              "trainable_params": 25,
+              "dev_eer": 0.009351664405101292,
+              "dev_eer_threshold": 4.328646971241325,
+              "auc": 0.9952093585362425,
+              "eer": 0.026906898428103246,
+              "n": 71237,
+              "acc": 0.9014978171455844
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 26,
+              "trainable_params": 26,
+              "dev_eer": 0.009817003310390992,
+              "dev_eer_threshold": 4.284563567530466,
+              "auc": 0.995685844637369,
+              "eer": 0.025292779891953644,
+              "n": 71237,
+              "acc": 0.9104538371913472
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 27,
+              "trainable_params": 27,
+              "dev_eer": 0.009817003310390992,
+              "dev_eer_threshold": 4.307378789744365,
+              "auc": 0.9942230864941736,
+              "eer": 0.028144881588378964,
+              "n": 71237,
+              "acc": 0.904193045748698
+            }
+          ]
+        }
+      ],
+      "dev_selected_C": 0.5
+    },
+    "rff": {
+      "curve": [
+        {
+          "C": 0.001,
+          "params_mean": 4.2,
+          "params_min": 2,
+          "params_max": 7,
+          "dev_eer_mean": 0.0072077328074560115,
+          "eval_eer_mean": 0.03896144491082525,
+          "eval_eer_std": 0.004143240307322755,
+          "eval_auc_mean": 0.9820070719699439,
+          "eval_auc_std": 0.009307435582662319,
+          "eval_acc_mean": 0.8755758945491809,
+          "eval_acc_std": 0.009505709859917085,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 4,
+              "trainable_params": 4,
+              "dev_eer": 0.007097844105763534,
+              "dev_eer_threshold": 1.729402171438932,
+              "auc": 0.9905456165770969,
+              "eer": 0.03275735209532207,
+              "n": 71237,
+              "acc": 0.8864354197958926
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 4,
+              "trainable_params": 4,
+              "dev_eer": 0.006587654106107141,
+              "dev_eer_threshold": 1.7649320340622703,
+              "auc": 0.973078356506689,
+              "eer": 0.04102898356676532,
+              "n": 71237,
+              "acc": 0.8790235411373303
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 4,
+              "trainable_params": 4,
+              "dev_eer": 0.007428629727953096,
+              "dev_eer_threshold": 1.1823181050974316,
+              "auc": 0.9870538902123904,
+              "eer": 0.03672466747036639,
+              "n": 71237,
+              "acc": 0.8639330684896893
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 7,
+              "trainable_params": 7,
+              "dev_eer": 0.007075418558580187,
+              "dev_eer_threshold": -0.31538197390052003,
+              "auc": 0.9708025957359221,
+              "eer": 0.04269006368833803,
+              "n": 71237,
+              "acc": 0.8810449625896655
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 2,
+              "trainable_params": 2,
+              "dev_eer": 0.007849117538876101,
+              "dev_eer_threshold": -0.6081705191926076,
+              "auc": 0.9885549008176211,
+              "eer": 0.04160615773333445,
+              "n": 71237,
+              "acc": 0.8674424807333267
+            }
+          ]
+        },
+        {
+          "C": 0.002,
+          "params_mean": 4.8,
+          "params_min": 4,
+          "params_max": 7,
+          "dev_eer_mean": 0.007282860150767262,
+          "eval_eer_mean": 0.037875973569640876,
+          "eval_eer_std": 0.003942508832960748,
+          "eval_auc_mean": 0.9846290518946483,
+          "eval_auc_std": 0.0070840803715558134,
+          "eval_acc_mean": 0.8751407274309699,
+          "eval_acc_std": 0.009192819997772779,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 4,
+              "trainable_params": 4,
+              "dev_eer": 0.007451055275136443,
+              "dev_eer_threshold": 2.1972883765512137,
+              "auc": 0.9906323247117055,
+              "eer": 0.033018544920443135,
+              "n": 71237,
+              "acc": 0.8851158807922849
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 4,
+              "trainable_params": 4,
+              "dev_eer": 0.00627929403110087,
+              "dev_eer_threshold": 2.020102854671773,
+              "auc": 0.9736009507332,
+              "eer": 0.0401304625406492,
+              "n": 71237,
+              "acc": 0.8802027036511925
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 5,
+              "trainable_params": 5,
+              "dev_eer": 0.007075418558580187,
+              "dev_eer_threshold": 1.6687470410904415,
+              "auc": 0.9898311023866637,
+              "eer": 0.03534826096662627,
+              "n": 71237,
+              "acc": 0.8675547819251231
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 7,
+              "trainable_params": 7,
+              "dev_eer": 0.007361353086403056,
+              "dev_eer_threshold": 0.6811692794677834,
+              "auc": 0.98171188589533,
+              "eer": 0.03780074649446612,
+              "n": 71237,
+              "acc": 0.8794025576596431
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 4,
+              "trainable_params": 4,
+              "dev_eer": 0.008247179802615759,
+              "dev_eer_threshold": 0.10643215870034894,
+              "auc": 0.9873689957463425,
+              "eer": 0.043081852926019654,
+              "n": 71237,
+              "acc": 0.8634277131266056
+            }
+          ]
+        },
+        {
+          "C": 0.005,
+          "params_mean": 5.6,
+          "params_min": 4,
+          "params_max": 7,
+          "dev_eer_mean": 0.00721221791689267,
+          "eval_eer_mean": 0.034667101952569716,
+          "eval_eer_std": 0.004704157470440035,
+          "eval_auc_mean": 0.9902856786149158,
+          "eval_auc_std": 0.004338918298864503,
+          "eval_acc_mean": 0.8774148265648469,
+          "eval_acc_std": 0.01054764974679275,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 4,
+              "trainable_params": 4,
+              "dev_eer": 0.007406204180769749,
+              "dev_eer_threshold": 2.7646191416617585,
+              "auc": 0.9902315283845379,
+              "eer": 0.0330655065058663,
+              "n": 71237,
+              "acc": 0.885705462049216
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 6,
+              "trainable_params": 6,
+              "dev_eer": 0.006301719578284216,
+              "dev_eer_threshold": 2.6401354812895184,
+              "auc": 0.9963827532880507,
+              "eer": 0.02855232468786827,
+              "n": 71237,
+              "acc": 0.8843718853966338
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 5,
+              "trainable_params": 5,
+              "dev_eer": 0.006256868483917523,
+              "dev_eer_threshold": 2.099851558769887,
+              "auc": 0.9919819791806406,
+              "eer": 0.034110277806350606,
+              "n": 71237,
+              "acc": 0.8777180397826972
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 7,
+              "trainable_params": 7,
+              "dev_eer": 0.007451055275136443,
+              "dev_eer_threshold": 1.593967058728069,
+              "auc": 0.984787821853136,
+              "eer": 0.0361553202347011,
+              "n": 71237,
+              "acc": 0.8798096494799051
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 6,
+              "trainable_params": 6,
+              "dev_eer": 0.008645242066355419,
+              "dev_eer_threshold": 1.3410500530759495,
+              "auc": 0.9880443103682135,
+              "eer": 0.04145208052806232,
+              "n": 71237,
+              "acc": 0.8594690961157825
+            }
+          ]
+        },
+        {
+          "C": 0.01,
+          "params_mean": 6.8,
+          "params_min": 5,
+          "params_max": 9,
+          "dev_eer_mean": 0.0069778656680855675,
+          "eval_eer_mean": 0.03260376717261098,
+          "eval_eer_std": 0.003970463485864293,
+          "eval_auc_mean": 0.9921329581769889,
+          "eval_auc_std": 0.003214345063382089,
+          "eval_acc_mean": 0.8801353229361146,
+          "eval_acc_std": 0.007644768821493069,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 5,
+              "trainable_params": 5,
+              "dev_eer": 0.007075418558580187,
+              "dev_eer_threshold": 3.1237503843269123,
+              "auc": 0.9900347409315668,
+              "eer": 0.03331104546917968,
+              "n": 71237,
+              "acc": 0.8868425116161546
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 7,
+              "trainable_params": 7,
+              "dev_eer": 0.007075418558580187,
+              "dev_eer_threshold": 3.4672077728700352,
+              "auc": 0.9968555893044728,
+              "eer": 0.025830819404003513,
+              "n": 71237,
+              "acc": 0.8803992307368362
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 5,
+              "trainable_params": 5,
+              "dev_eer": 0.005903657314544614,
+              "dev_eer_threshold": 2.413692208105609,
+              "auc": 0.9930199866506932,
+              "eer": 0.03346512267445176,
+              "n": 71237,
+              "acc": 0.8829119699032806
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 8,
+              "trainable_params": 8,
+              "dev_eer": 0.006985716369846745,
+              "dev_eer_threshold": 2.114609314930926,
+              "auc": 0.9884188750370835,
+              "eer": 0.034110277806350606,
+              "n": 71237,
+              "acc": 0.883431362915339
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 9,
+              "trainable_params": 9,
+              "dev_eer": 0.007849117538876101,
+              "dev_eer_threshold": 1.9698048279645963,
+              "auc": 0.9923355989611284,
+              "eer": 0.03630157050906934,
+              "n": 71237,
+              "acc": 0.867091539508963
+            }
+          ]
+        },
+        {
+          "C": 0.02,
+          "params_mean": 9.0,
+          "params_min": 5,
+          "params_max": 13,
+          "dev_eer_mean": 0.0065271016082180024,
+          "eval_eer_mean": 0.030600497888580297,
+          "eval_eer_std": 0.003889741459098002,
+          "eval_auc_mean": 0.9937793289892856,
+          "eval_auc_std": 0.0023178493530864805,
+          "eval_acc_mean": 0.8837879191992923,
+          "eval_acc_std": 0.007830344798412572,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 6,
+              "trainable_params": 6,
+              "dev_eer": 0.007075418558580187,
+              "dev_eer_threshold": 3.3914405569543087,
+              "auc": 0.9926079591299484,
+              "eer": 0.03207306230890396,
+              "n": 71237,
+              "acc": 0.8874461305220601
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 8,
+              "trainable_params": 8,
+              "dev_eer": 0.0066773562948405285,
+              "dev_eer_threshold": 3.735097065425113,
+              "auc": 0.9971904883006698,
+              "eer": 0.023670834424900204,
+              "n": 71237,
+              "acc": 0.8854106714207505
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 5,
+              "trainable_params": 5,
+              "dev_eer": 0.005174809428615337,
+              "dev_eer_threshold": 2.5282681254523514,
+              "auc": 0.9938805553092015,
+              "eer": 0.032934910093305736,
+              "n": 71237,
+              "acc": 0.8899588696885046
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 13,
+              "trainable_params": 13,
+              "dev_eer": 0.006256868483917523,
+              "dev_eer_threshold": 2.538258278672874,
+              "auc": 0.9909160182339077,
+              "eer": 0.03210437003251938,
+              "n": 71237,
+              "acc": 0.885986215028707
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 13,
+              "trainable_params": 13,
+              "dev_eer": 0.007451055275136443,
+              "dev_eer_threshold": 2.610156121950575,
+              "auc": 0.9943016239727006,
+              "eer": 0.0322193125832722,
+              "n": 71237,
+              "acc": 0.8701377093364403
+            }
+          ]
+        },
+        {
+          "C": 0.05,
+          "params_mean": 16.4,
+          "params_min": 12,
+          "params_max": 22,
+          "dev_eer_mean": 0.005974299548419185,
+          "eval_eer_mean": 0.027843481005118825,
+          "eval_eer_std": 0.0032176165646197927,
+          "eval_auc_mean": 0.9954279817962297,
+          "eval_auc_std": 0.0015864022474251377,
+          "eval_acc_mean": 0.8883333099372518,
+          "eval_acc_std": 0.005920713576718625,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 12,
+              "trainable_params": 12,
+              "dev_eer": 0.007030567464213494,
+              "dev_eer_threshold": 3.448575647161805,
+              "auc": 0.9952401490758445,
+              "eer": 0.029505634230311342,
+              "n": 71237,
+              "acc": 0.8934823195811166
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 17,
+              "trainable_params": 17,
+              "dev_eer": 0.005107532787065296,
+              "dev_eer_threshold": 3.6311759032502398,
+              "auc": 0.9975872216472542,
+              "eer": 0.02215600457769574,
+              "n": 71237,
+              "acc": 0.8953774021926808
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 13,
+              "trainable_params": 13,
+              "dev_eer": 0.005881231767361267,
+              "dev_eer_threshold": 2.941147685942525,
+              "auc": 0.9953683064230574,
+              "eer": 0.029636230642871846,
+              "n": 71237,
+              "acc": 0.8842315089068883
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 22,
+              "trainable_params": 22,
+              "dev_eer": 0.00627929403110087,
+              "dev_eer_threshold": 3.2092977989589553,
+              "auc": 0.9931420463345372,
+              "eer": 0.029505634230311342,
+              "n": 71237,
+              "acc": 0.8869828881059
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 18,
+              "trainable_params": 18,
+              "dev_eer": 0.005572871692354996,
+              "dev_eer_threshold": 3.0009044906075912,
+              "auc": 0.9958021855004547,
+              "eer": 0.02841390134440387,
+              "n": 71237,
+              "acc": 0.8815924308996729
+            }
+          ]
+        },
+        {
+          "C": 0.1,
+          "params_mean": 25.0,
+          "params_min": 22,
+          "params_max": 29,
+          "dev_eer_mean": 0.005956359110672508,
+          "eval_eer_mean": 0.026402805129469353,
+          "eval_eer_std": 0.0030662116066048394,
+          "eval_auc_mean": 0.9959923921593115,
+          "eval_auc_std": 0.0011001163799850642,
+          "eval_acc_mean": 0.8927888597217738,
+          "eval_acc_std": 0.007482946509283946,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 22,
+              "trainable_params": 22,
+              "dev_eer": 0.00627929403110087,
+              "dev_eer_threshold": 3.4387999047753475,
+              "auc": 0.9946345776759414,
+              "eer": 0.029513461161215185,
+              "n": 71237,
+              "acc": 0.8991535297668346
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 23,
+              "trainable_params": 23,
+              "dev_eer": 0.004709470523325694,
+              "dev_eer_threshold": 3.6208262828260414,
+              "auc": 0.9975805088967249,
+              "eer": 0.02134894530962091,
+              "n": 71237,
+              "acc": 0.9004169181745442
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 23,
+              "trainable_params": 23,
+              "dev_eer": 0.006212017389550829,
+              "dev_eer_threshold": 3.326225071794437,
+              "auc": 0.9963487894095017,
+              "eer": 0.026238262503492874,
+              "n": 71237,
+              "acc": 0.8820416356668586
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 29,
+              "trainable_params": 29,
+              "dev_eer": 0.007075418558580187,
+              "dev_eer_threshold": 3.6663066790889176,
+              "auc": 0.9954022915848988,
+              "eer": 0.02719157204593589,
+              "n": 71237,
+              "acc": 0.8926681359405927
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 28,
+              "trainable_params": 28,
+              "dev_eer": 0.005505595050804956,
+              "dev_eer_threshold": 3.370339068404375,
+              "auc": 0.9959957932294909,
+              "eer": 0.027721784627081913,
+              "n": 71237,
+              "acc": 0.889664079060039
+            }
+          ]
+        },
+        {
+          "C": 0.2,
+          "params_mean": 29.8,
+          "params_min": 23,
+          "params_max": 37,
+          "dev_eer_mean": 0.006199681578352973,
+          "eval_eer_mean": 0.025832384790184282,
+          "eval_eer_std": 0.0024134385395186914,
+          "eval_auc_mean": 0.9961324817717643,
+          "eval_auc_std": 0.0008037578925025674,
+          "eval_acc_mean": 0.8984319946095429,
+          "eval_acc_std": 0.009604037875148434,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 30,
+              "trainable_params": 30,
+              "dev_eer": 0.005881231767361267,
+              "dev_eer_threshold": 3.5454349447756197,
+              "auc": 0.9955944009701265,
+              "eer": 0.027729611557985756,
+              "n": 71237,
+              "acc": 0.9086991310695285
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 23,
+              "trainable_params": 23,
+              "dev_eer": 0.005438318409254916,
+              "dev_eer_threshold": 3.897466857423251,
+              "auc": 0.9974323516393275,
+              "eer": 0.021994100441519754,
+              "n": 71237,
+              "acc": 0.9062565801479568
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 31,
+              "trainable_params": 31,
+              "dev_eer": 0.0063465706726509655,
+              "dev_eer_threshold": 3.7358788278885715,
+              "auc": 0.9963842303485665,
+              "eer": 0.025154356548489243,
+              "n": 71237,
+              "acc": 0.8845262995353538
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 37,
+              "trainable_params": 37,
+              "dev_eer": 0.007451055275136443,
+              "dev_eer_threshold": 4.135121022009109,
+              "auc": 0.9955075864190542,
+              "eer": 0.02640799357057265,
+              "n": 71237,
+              "acc": 0.8960371716944846
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 28,
+              "trainable_params": 28,
+              "dev_eer": 0.005881231767361267,
+              "dev_eer_threshold": 3.8629259977804074,
+              "auc": 0.9957438394817467,
+              "eer": 0.027875861832354,
+              "n": 71237,
+              "acc": 0.8966407906003903
+            }
+          ]
+        },
+        {
+          "C": 0.5,
+          "params_mean": 38.0,
+          "params_min": 27,
+          "params_max": 45,
+          "dev_eer_mean": 0.00658877362321927,
+          "eval_eer_mean": 0.025498603379688976,
+          "eval_eer_std": 0.0014845591325386037,
+          "eval_auc_mean": 0.9958942685178108,
+          "eval_auc_std": 0.0008384404732717672,
+          "eval_acc_mean": 0.9032356780886337,
+          "eval_acc_std": 0.008944837952309104,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 37,
+              "trainable_params": 37,
+              "dev_eer": 0.006632505200473835,
+              "dev_eer_threshold": 4.312298697129364,
+              "auc": 0.9963356554895539,
+              "eer": 0.025423376304514203,
+              "n": 71237,
+              "acc": 0.9095554276569761
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 27,
+              "trainable_params": 27,
+              "dev_eer": 0.005415892862071569,
+              "dev_eer_threshold": 4.354740246990477,
+              "auc": 0.9970587809002283,
+              "eer": 0.022970890776674406,
+              "n": 71237,
+              "acc": 0.9131069528475371
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 45,
+              "trainable_params": 45,
+              "dev_eer": 0.0066773562948405285,
+              "dev_eer_threshold": 4.2014953047952135,
+              "auc": 0.9957045143417576,
+              "eer": 0.02607635836731689,
+              "n": 71237,
+              "acc": 0.8914749357777559
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 40,
+              "trainable_params": 40,
+              "dev_eer": 0.008336881991349146,
+              "dev_eer_threshold": 4.995594123722646,
+              "auc": 0.9948528208163202,
+              "eer": 0.026376685846957224,
+              "n": 71237,
+              "acc": 0.896865392983983
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 41,
+              "trainable_params": 41,
+              "dev_eer": 0.005881231767361267,
+              "dev_eer_threshold": 4.5985694518293085,
+              "auc": 0.9955195710411942,
+              "eer": 0.026645705602982184,
+              "n": 71237,
+              "acc": 0.9051756811769165
+            }
+          ]
+        },
+        {
+          "C": 1.0,
+          "params_mean": 51.2,
+          "params_min": 38,
+          "params_max": 61,
+          "dev_eer_mean": 0.006602228951529278,
+          "eval_eer_mean": 0.024936009971307783,
+          "eval_eer_std": 0.0015307821408997366,
+          "eval_auc_mean": 0.9955792106584347,
+          "eval_auc_std": 0.001372092547747815,
+          "eval_acc_mean": 0.9089349635723009,
+          "eval_acc_std": 0.0054837227219012375,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 47,
+              "trainable_params": 47,
+              "dev_eer": 0.0066773562948405285,
+              "dev_eer_threshold": 4.821825604324058,
+              "auc": 0.9973127927423802,
+              "eer": 0.02297871770757825,
+              "n": 71237,
+              "acc": 0.9120681668234204
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 38,
+              "trainable_params": 38,
+              "dev_eer": 0.005505595050804956,
+              "dev_eer_threshold": 4.6334626172661935,
+              "auc": 0.996825381927092,
+              "eer": 0.02379360390655692,
+              "n": 71237,
+              "acc": 0.9170655698583601
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 61,
+              "trainable_params": 61,
+              "dev_eer": 0.005881231767361267,
+              "dev_eer_threshold": 4.618373859583891,
+              "auc": 0.9946705506973248,
+              "eer": 0.026238262503492874,
+              "n": 71237,
+              "acc": 0.9045720622710108
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 57,
+              "trainable_params": 57,
+              "dev_eer": 0.008247179802615759,
+              "dev_eer_threshold": 5.52885522302352,
+              "auc": 0.9945126371785369,
+              "eer": 0.025154356548489243,
+              "n": 71237,
+              "acc": 0.9046141752179345
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 53,
+              "trainable_params": 53,
+              "dev_eer": 0.006699781842023875,
+              "dev_eer_threshold": 5.473358549920398,
+              "auc": 0.9945746907468396,
+              "eer": 0.026515109190421625,
+              "n": 71237,
+              "acc": 0.9063548436907787
+            }
+          ]
+        }
+      ],
+      "dev_selected_C": 0.1
+    },
+    "lite_vqc": {
+      "curve": [
+        {
+          "C": 0.001,
+          "params_mean": 3.0,
+          "params_min": 3,
+          "params_max": 3,
+          "dev_eer_mean": 0.008577965424805323,
+          "eval_eer_mean": 0.02570804992234685,
+          "eval_eer_std": 0.0,
+          "eval_auc_mean": 0.9957880712720435,
+          "eval_auc_std": 6.994403776892301e-09,
+          "eval_acc_mean": 0.9015680053904573,
+          "eval_acc_std": 1.2412670766236366e-16,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 3,
+              "trainable_params": 3,
+              "dev_eer": 0.008577965424805323,
+              "dev_eer_threshold": 0.3326806506053133,
+              "auc": 0.9957880704207118,
+              "eer": 0.02570804992234685,
+              "n": 71237,
+              "acc": 0.9015680053904572
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 3,
+              "trainable_params": 3,
+              "dev_eer": 0.008577965424805323,
+              "dev_eer_threshold": 0.332690442460848,
+              "auc": 0.9957880831906876,
+              "eer": 0.02570804992234685,
+              "n": 71237,
+              "acc": 0.9015680053904572
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 3,
+              "trainable_params": 3,
+              "dev_eer": 0.008577965424805323,
+              "dev_eer_threshold": 0.33267438997336,
+              "auc": 0.9957880661640532,
+              "eer": 0.02570804992234685,
+              "n": 71237,
+              "acc": 0.9015680053904572
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 3,
+              "trainable_params": 3,
+              "dev_eer": 0.008577965424805323,
+              "dev_eer_threshold": 0.3326762331549019,
+              "auc": 0.9957880661640532,
+              "eer": 0.02570804992234685,
+              "n": 71237,
+              "acc": 0.9015680053904572
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 3,
+              "trainable_params": 3,
+              "dev_eer": 0.008577965424805323,
+              "dev_eer_threshold": 0.3326856341162078,
+              "auc": 0.9957880704207117,
+              "eer": 0.02570804992234685,
+              "n": 71237,
+              "acc": 0.9015680053904572
+            }
+          ]
+        },
+        {
+          "C": 0.002,
+          "params_mean": 5.0,
+          "params_min": 5,
+          "params_max": 5,
+          "dev_eer_mean": 0.007849117538876101,
+          "eval_eer_mean": 0.026131146883643895,
+          "eval_eer_std": 3.878959614448864e-18,
+          "eval_auc_mean": 0.9956889481671158,
+          "eval_auc_std": 6.050597199272541e-08,
+          "eval_acc_mean": 0.8868200513777953,
+          "eval_acc_std": 7.688736997707449e-06,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 5,
+              "trainable_params": 5,
+              "dev_eer": 0.007849117538876101,
+              "dev_eer_threshold": 0.7321538598788583,
+              "auc": 0.9956889775380598,
+              "eer": 0.0261311468836439,
+              "n": 71237,
+              "acc": 0.88682847396718
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 5,
+              "trainable_params": 5,
+              "dev_eer": 0.007849117538876101,
+              "dev_eer_threshold": 0.7321944096914285,
+              "auc": 0.9956890286179625,
+              "eer": 0.0261311468836439,
+              "n": 71237,
+              "acc": 0.88682847396718
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 5,
+              "trainable_params": 5,
+              "dev_eer": 0.007849117538876101,
+              "dev_eer_threshold": 0.7322063752702581,
+              "auc": 0.9956889349714744,
+              "eer": 0.0261311468836439,
+              "n": 71237,
+              "acc": 0.8868144363182054
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 5,
+              "trainable_params": 5,
+              "dev_eer": 0.007849117538876101,
+              "dev_eer_threshold": 0.7321827270993062,
+              "auc": 0.9956889349714744,
+              "eer": 0.0261311468836439,
+              "n": 71237,
+              "acc": 0.8868144363182054
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 5,
+              "trainable_params": 5,
+              "dev_eer": 0.007849117538876101,
+              "dev_eer_threshold": 0.7322537651251013,
+              "auc": 0.9956888647366082,
+              "eer": 0.0261311468836439,
+              "n": 71237,
+              "acc": 0.8868144363182054
+            }
+          ]
+        },
+        {
+          "C": 0.005,
+          "params_mean": 6.0,
+          "params_min": 6,
+          "params_max": 6,
+          "dev_eer_mean": 0.007451055275136442,
+          "eval_eer_mean": 0.02433947034951063,
+          "eval_eer_std": 0.0,
+          "eval_auc_mean": 0.9959291522602719,
+          "eval_auc_std": 6.831572296069614e-08,
+          "eval_acc_mean": 0.8792060305739995,
+          "eval_acc_std": 0.0,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 6,
+              "trainable_params": 6,
+              "dev_eer": 0.007451055275136443,
+              "dev_eer_threshold": 1.4708522624026186,
+              "auc": 0.9959290722350911,
+              "eer": 0.02433947034951063,
+              "n": 71237,
+              "acc": 0.8792060305739995
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 6,
+              "trainable_params": 6,
+              "dev_eer": 0.007451055275136443,
+              "dev_eer_threshold": 1.4707276507579046,
+              "auc": 0.9959292020631769,
+              "eer": 0.02433947034951063,
+              "n": 71237,
+              "acc": 0.8792060305739995
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 6,
+              "trainable_params": 6,
+              "dev_eer": 0.007451055275136443,
+              "dev_eer_threshold": 1.4708349569566064,
+              "auc": 0.9959290828767374,
+              "eer": 0.02433947034951063,
+              "n": 71237,
+              "acc": 0.8792060305739995
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 6,
+              "trainable_params": 6,
+              "dev_eer": 0.007451055275136443,
+              "dev_eer_threshold": 1.4707363155225097,
+              "auc": 0.9959291999348476,
+              "eer": 0.02433947034951063,
+              "n": 71237,
+              "acc": 0.8792060305739995
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 6,
+              "trainable_params": 6,
+              "dev_eer": 0.007451055275136443,
+              "dev_eer_threshold": 1.4707643857564228,
+              "auc": 0.995929204191506,
+              "eer": 0.02433947034951063,
+              "n": 71237,
+              "acc": 0.8792060305739995
+            }
+          ]
+        },
+        {
+          "C": 0.01,
+          "params_mean": 6.0,
+          "params_min": 6,
+          "params_max": 6,
+          "dev_eer_mean": 0.007451055275136442,
+          "eval_eer_mean": 0.023939854180925164,
+          "eval_eer_std": 0.0,
+          "eval_auc_mean": 0.9959106166406275,
+          "eval_auc_std": 3.1301638954569506e-08,
+          "eval_acc_mean": 0.8756264300854892,
+          "eval_acc_std": 0.0,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 6,
+              "trainable_params": 6,
+              "dev_eer": 0.007451055275136443,
+              "dev_eer_threshold": 1.9962853529436164,
+              "auc": 0.9959106174919593,
+              "eer": 0.023939854180925164,
+              "n": 71237,
+              "acc": 0.8756264300854892
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 6,
+              "trainable_params": 6,
+              "dev_eer": 0.007451055275136443,
+              "dev_eer_threshold": 1.996318982806488,
+              "auc": 0.9959105727970446,
+              "eer": 0.023939854180925164,
+              "n": 71237,
+              "acc": 0.8756264300854892
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 6,
+              "trainable_params": 6,
+              "dev_eer": 0.007451055275136443,
+              "dev_eer_threshold": 1.9963128665064058,
+              "auc": 0.9959106089786421,
+              "eer": 0.023939854180925164,
+              "n": 71237,
+              "acc": 0.8756264300854892
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 6,
+              "trainable_params": 6,
+              "dev_eer": 0.007451055275136443,
+              "dev_eer_threshold": 1.9963382450052274,
+              "auc": 0.9959106238769471,
+              "eer": 0.023939854180925164,
+              "n": 71237,
+              "acc": 0.8756264300854892
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 6,
+              "trainable_params": 6,
+              "dev_eer": 0.007451055275136443,
+              "dev_eer_threshold": 1.9962745255617393,
+              "auc": 0.9959106600585448,
+              "eer": 0.023939854180925164,
+              "n": 71237,
+              "acc": 0.8756264300854892
+            }
+          ]
+        },
+        {
+          "C": 0.02,
+          "params_mean": 7.0,
+          "params_min": 7,
+          "params_max": 7,
+          "dev_eer_mean": 0.007451055275136442,
+          "eval_eer_mean": 0.023386160807067555,
+          "eval_eer_std": 0.0,
+          "eval_auc_mean": 0.9959959630701668,
+          "eval_auc_std": 5.225037526150604e-08,
+          "eval_acc_mean": 0.8753316394570237,
+          "eval_acc_std": 0.0,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 7,
+              "trainable_params": 7,
+              "dev_eer": 0.007451055275136443,
+              "dev_eer_threshold": 2.4346521553853324,
+              "auc": 0.9959958741060033,
+              "eer": 0.023386160807067555,
+              "n": 71237,
+              "acc": 0.8753316394570237
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 7,
+              "trainable_params": 7,
+              "dev_eer": 0.007451055275136443,
+              "dev_eer_threshold": 2.4346449131252217,
+              "auc": 0.9959960081907474,
+              "eer": 0.023386160807067555,
+              "n": 71237,
+              "acc": 0.8753316394570237
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 7,
+              "trainable_params": 7,
+              "dev_eer": 0.007451055275136443,
+              "dev_eer_threshold": 2.434629887171341,
+              "auc": 0.9959959911641133,
+              "eer": 0.023386160807067555,
+              "n": 71237,
+              "acc": 0.8753316394570237
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 7,
+              "trainable_params": 7,
+              "dev_eer": 0.007451055275136443,
+              "dev_eer_threshold": 2.4346437922416766,
+              "auc": 0.9959959762658085,
+              "eer": 0.023386160807067555,
+              "n": 71237,
+              "acc": 0.8753316394570237
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 7,
+              "trainable_params": 7,
+              "dev_eer": 0.007451055275136443,
+              "dev_eer_threshold": 2.4346370864928777,
+              "auc": 0.9959959656241621,
+              "eer": 0.023386160807067555,
+              "n": 71237,
+              "acc": 0.8753316394570237
+            }
+          ]
+        },
+        {
+          "C": 0.05,
+          "params_mean": 10.0,
+          "params_min": 10,
+          "params_max": 10,
+          "dev_eer_mean": 0.007849117538876101,
+          "eval_eer_mean": 0.02323991053269931,
+          "eval_eer_std": 0.0,
+          "eval_auc_mean": 0.9962126393345345,
+          "eval_auc_std": 1.482026447199748e-07,
+          "eval_acc_mean": 0.8728245153501692,
+          "eval_acc_std": 7.688736997707449e-06,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 10,
+              "trainable_params": 10,
+              "dev_eer": 0.007849117538876101,
+              "dev_eer_threshold": 3.0038462334482876,
+              "auc": 0.996212710420732,
+              "eer": 0.02323991053269931,
+              "n": 71237,
+              "acc": 0.8728329379395539
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 10,
+              "trainable_params": 10,
+              "dev_eer": 0.007849117538876101,
+              "dev_eer_threshold": 3.003976482500029,
+              "auc": 0.9962124933311463,
+              "eer": 0.02323991053269931,
+              "n": 71237,
+              "acc": 0.8728329379395539
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 10,
+              "trainable_params": 10,
+              "dev_eer": 0.007849117538876101,
+              "dev_eer_threshold": 3.0043574694835944,
+              "auc": 0.9962127231907079,
+              "eer": 0.02323991053269931,
+              "n": 71237,
+              "acc": 0.8728189002905793
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 10,
+              "trainable_params": 10,
+              "dev_eer": 0.007849117538876101,
+              "dev_eer_threshold": 3.004131404245632,
+              "auc": 0.9962127998105617,
+              "eer": 0.02323991053269931,
+              "n": 71237,
+              "acc": 0.8728189002905793
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 10,
+              "trainable_params": 10,
+              "dev_eer": 0.007849117538876101,
+              "dev_eer_threshold": 3.0044975560919225,
+              "auc": 0.9962124699195244,
+              "eer": 0.02323991053269931,
+              "n": 71237,
+              "acc": 0.8728189002905793
+            }
+          ]
+        },
+        {
+          "C": 0.1,
+          "params_mean": 12.0,
+          "params_min": 12,
+          "params_max": 12,
+          "dev_eer_mean": 0.007075418558580187,
+          "eval_eer_mean": 0.02202384277895441,
+          "eval_eer_std": 3.500309911237169e-06,
+          "eval_auc_mean": 0.9968227683387438,
+          "eval_auc_std": 2.619661237685262e-08,
+          "eval_acc_mean": 0.8785602987211701,
+          "eval_acc_std": 0.0,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 12,
+              "trainable_params": 12,
+              "dev_eer": 0.007075418558580187,
+              "dev_eer_threshold": 3.416232525963049,
+              "auc": 0.9968227619537562,
+              "eer": 0.02202540816513518,
+              "n": 71237,
+              "acc": 0.8785602987211701
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 12,
+              "trainable_params": 12,
+              "dev_eer": 0.007075418558580187,
+              "dev_eer_threshold": 3.4162683386160113,
+              "auc": 0.9968227300288169,
+              "eer": 0.022017581234231337,
+              "n": 71237,
+              "acc": 0.8785602987211701
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 12,
+              "trainable_params": 12,
+              "dev_eer": 0.007075418558580187,
+              "dev_eer_threshold": 3.4161672833146914,
+              "auc": 0.9968227960070244,
+              "eer": 0.02202540816513518,
+              "n": 71237,
+              "acc": 0.8785602987211701
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 12,
+              "trainable_params": 12,
+              "dev_eer": 0.007075418558580187,
+              "dev_eer_threshold": 3.4162408256460153,
+              "auc": 0.9968227640820853,
+              "eer": 0.02202540816513518,
+              "n": 71237,
+              "acc": 0.8785602987211701
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 12,
+              "trainable_params": 12,
+              "dev_eer": 0.007075418558580187,
+              "dev_eer_threshold": 3.416311240477418,
+              "auc": 0.9968227896220364,
+              "eer": 0.02202540816513518,
+              "n": 71237,
+              "acc": 0.8785602987211701
+            }
+          ]
+        },
+        {
+          "C": 0.2,
+          "params_mean": 19.0,
+          "params_min": 19,
+          "params_max": 19,
+          "dev_eer_mean": 0.006677356294840528,
+          "eval_eer_mean": 0.02134894530962091,
+          "eval_eer_std": 0.0,
+          "eval_auc_mean": 0.9974333638727302,
+          "eval_auc_std": 1.2658281961816684e-07,
+          "eval_acc_mean": 0.8862950433061471,
+          "eval_acc_std": 0.0,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 19,
+              "trainable_params": 19,
+              "dev_eer": 0.0066773562948405285,
+              "dev_eer_threshold": 3.4717947310110056,
+              "auc": 0.9974332795908909,
+              "eer": 0.02134894530962091,
+              "n": 71237,
+              "acc": 0.8862950433061471
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 19,
+              "trainable_params": 19,
+              "dev_eer": 0.0066773562948405285,
+              "dev_eer_threshold": 3.4717637725477424,
+              "auc": 0.99743331151583,
+              "eer": 0.02134894530962091,
+              "n": 71237,
+              "acc": 0.8862950433061471
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 19,
+              "trainable_params": 19,
+              "dev_eer": 0.0066773562948405285,
+              "dev_eer_threshold": 3.472031609206006,
+              "auc": 0.9974335051937938,
+              "eer": 0.02134894530962091,
+              "n": 71237,
+              "acc": 0.8862950433061471
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 19,
+              "trainable_params": 19,
+              "dev_eer": 0.0066773562948405285,
+              "dev_eer_threshold": 3.4717929326034307,
+              "auc": 0.9974332306393177,
+              "eer": 0.02134894530962091,
+              "n": 71237,
+              "acc": 0.8862950433061471
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 19,
+              "trainable_params": 19,
+              "dev_eer": 0.0066773562948405285,
+              "dev_eer_threshold": 3.472261097083557,
+              "auc": 0.9974334924238182,
+              "eer": 0.02134894530962091,
+              "n": 71237,
+              "acc": 0.8862950433061471
+            }
+          ]
+        },
+        {
+          "C": 0.5,
+          "params_mean": 21.0,
+          "params_min": 21,
+          "params_max": 21,
+          "dev_eer_mean": 0.005505595050804956,
+          "eval_eer_mean": 0.021202695035252662,
+          "eval_eer_std": 0.0,
+          "eval_auc_mean": 0.9978694781215307,
+          "eval_auc_std": 1.71468594062899e-07,
+          "eval_acc_mean": 0.9024804525738028,
+          "eval_acc_std": 1.2412670766236366e-16,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 21,
+              "trainable_params": 21,
+              "dev_eer": 0.005505595050804956,
+              "dev_eer_threshold": 3.5163304858868827,
+              "auc": 0.9978692763559154,
+              "eer": 0.021202695035252662,
+              "n": 71237,
+              "acc": 0.9024804525738029
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 21,
+              "trainable_params": 21,
+              "dev_eer": 0.005505595050804956,
+              "dev_eer_threshold": 3.516384934226383,
+              "auc": 0.9978697424600265,
+              "eer": 0.021202695035252662,
+              "n": 71237,
+              "acc": 0.9024804525738029
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 21,
+              "trainable_params": 21,
+              "dev_eer": 0.005505595050804956,
+              "dev_eer_threshold": 3.5162354987490243,
+              "auc": 0.9978694870605136,
+              "eer": 0.021202695035252662,
+              "n": 71237,
+              "acc": 0.9024804525738029
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 21,
+              "trainable_params": 21,
+              "dev_eer": 0.005505595050804956,
+              "dev_eer_threshold": 3.516295577447077,
+              "auc": 0.9978693955423547,
+              "eer": 0.021202695035252662,
+              "n": 71237,
+              "acc": 0.9024804525738029
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 21,
+              "trainable_params": 21,
+              "dev_eer": 0.005505595050804956,
+              "dev_eer_threshold": 3.5161901888815814,
+              "auc": 0.9978694891888429,
+              "eer": 0.021202695035252662,
+              "n": 71237,
+              "acc": 0.9024804525738029
+            }
+          ]
+        },
+        {
+          "C": 1.0,
+          "params_mean": 26.0,
+          "params_min": 26,
+          "params_max": 26,
+          "dev_eer_mean": 0.004709470523325694,
+          "eval_eer_mean": 0.02050275138702687,
+          "eval_eer_std": 0.0,
+          "eval_auc_mean": 0.9979614585534158,
+          "eval_auc_std": 7.304852711232983e-08,
+          "eval_acc_mean": 0.9086570181226048,
+          "eval_acc_std": 9.926116781829922e-06,
+          "per_seed": [
+            {
+              "seed": 0,
+              "nonzero_weights": 26,
+              "trainable_params": 26,
+              "dev_eer": 0.004709470523325694,
+              "dev_eer_threshold": 3.8603689501166674,
+              "auc": 0.9979615202749648,
+              "eer": 0.02050275138702687,
+              "n": 71237,
+              "acc": 0.9086429804736302
+            },
+            {
+              "seed": 1,
+              "nonzero_weights": 26,
+              "trainable_params": 26,
+              "dev_eer": 0.004709470523325694,
+              "dev_eer_threshold": 3.8603036117980665,
+              "auc": 0.9979614372701232,
+              "eer": 0.02050275138702687,
+              "n": 71237,
+              "acc": 0.9086710557715794
+            },
+            {
+              "seed": 2,
+              "nonzero_weights": 26,
+              "trainable_params": 26,
+              "dev_eer": 0.004709470523325694,
+              "dev_eer_threshold": 3.860098246596605,
+              "auc": 0.9979615117616477,
+              "eer": 0.02050275138702687,
+              "n": 71237,
+              "acc": 0.9086570181226048
+            },
+            {
+              "seed": 3,
+              "nonzero_weights": 26,
+              "trainable_params": 26,
+              "dev_eer": 0.004709470523325694,
+              "dev_eer_threshold": 3.8602605927013522,
+              "auc": 0.9979613414953058,
+              "eer": 0.02050275138702687,
+              "n": 71237,
+              "acc": 0.9086570181226048
+            },
+            {
+              "seed": 4,
+              "nonzero_weights": 26,
+              "trainable_params": 26,
+              "dev_eer": 0.004709470523325694,
+              "dev_eer_threshold": 3.860334958575816,
+              "auc": 0.9979614819650378,
+              "eer": 0.02050275138702687,
+              "n": 71237,
+              "acc": 0.9086570181226048
+            }
+          ]
+        }
+      ],
+      "dev_selected_C": 1.0
+    }
+  }
+}

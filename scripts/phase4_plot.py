@@ -53,7 +53,7 @@ def load_points():
 def main():
     pts, sel = load_points()
     FIG.mkdir(exist_ok=True)
-    with open(FIG / "params_vs_eer.csv", "w", newline="") as f:
+    with open(FIG / "params_vs_eer.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["series", "config", "trainable_params", "eval_eer_pct_mean", "eval_eer_pct_std", "source"])
         w.writerows(sorted(pts, key=lambda p: (p[0], p[2])))
@@ -63,7 +63,9 @@ def main():
     fig, ax = plt.subplots(figsize=(7.2, 4.4))
     hidden = 0
     for series, (colour, marker) in SERIES.items():
-        sp = sorted([p for p in pts if p[0] == series], key=lambda p: p[2])
+        sp = [p for p in pts if p[0] == series]  # L1 curves stay in C order (params can tie or dip as C grows)
+        if not series.startswith("L1"):
+            sp.sort(key=lambda p: p[2])
         shown = [p for p in sp if p[3] <= YMAX]
         hidden += len(sp) - len(shown)
         dense = [p for p in shown if "dense" in p[1] or p[1] == "linear_tile"]  # drawn hollow, labelled
@@ -75,10 +77,12 @@ def main():
         for p in dense:  # frozen-theta circuit + dense read-out (Phase 3), and logistic on the circuit's input
             ax.errorbar([p[2]], [p[3]], yerr=[p[4]], color=colour, marker=marker, ms=7, mfc="white", mec=colour,
                         mew=1.5, ls="none", elinewidth=1, capsize=2, zorder=3)
-            note = "logistic on per-tile\nstandardised input" if p[1] == "linear_tile" else "untrained circuit,\ndense read-out"
-            ax.annotate(note, (p[2], p[3]), xytext=(6, 6), textcoords="offset points", fontsize=7.5, color=INK)
+            tile = p[1] == "linear_tile"
+            note = "logistic on the circuit's input\n(per-tile standardised)" if tile else "untrained circuit,\ndense read-out"
+            ax.annotate(note, (p[2], p[3]), xytext=(-150, -38) if tile else (-120, 22), textcoords="offset points",
+                        fontsize=7.5, color=INK, arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8))
     s = next(p for p in pts if p[1].endswith("(dev-selected)"))
-    ax.annotate(f"dev-selected quantum\n({sel}, {s[2]} params)", (s[2], s[3]), xytext=(18, -30),
+    ax.annotate(f"dev-selected quantum\n({sel}, {s[2]} params)", (s[2], s[3]), xytext=(40, -62),
                 textcoords="offset points", fontsize=7.5, color=INK, arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8))
     ax.set_xscale("log")
     ax.set_ylim(0, YMAX)

@@ -1,0 +1,66 @@
+series,config,trainable_params,eval_eer_pct_mean,eval_eer_pct_std,source
+"Classical head, trained (logistic / tiny MLP)",linear_scaled,161,3.4678059655835107,0.02160737323227727,results/phase4_torch_eval.json
+"Classical head, trained (logistic / tiny MLP)",linear_tile,161,2.3364737683097774,0.06895062838155996,results/phase4_torch_eval.json
+"Classical head, trained (logistic / tiny MLP)",mlp1_scaled,163,4.175478854399526,1.2636716054164376,results/phase4_torch_eval.json
+"Classical head, trained (logistic / tiny MLP)",mlp2_scaled,325,3.498679488743809,0.08365290244617372,results/phase4_torch_eval.json
+"Classical head, trained (logistic / tiny MLP)",mlp3_scaled,487,2.741148400929815,0.2145547450650286,results/phase4_torch_eval.json
+"Classical head, trained (logistic / tiny MLP)",mlp4_scaled,649,3.0625051784911648,0.1337769080911449,results/phase4_torch_eval.json
+"Classical head, trained (logistic / tiny MLP)",mlp5_scaled,811,3.02852248551145,0.31941029937779647,results/phase4_torch_eval.json
+"Classical head, trained (logistic / tiny MLP)",mlp6_scaled,973,2.954342314223086,0.2667295530236374,results/phase4_torch_eval.json
+L1 read-out on _LiteVQC (classical),lite_vqc C=0.001,3.0,2.570804992234685,0.0,results/phase4_l1_curves.json
+L1 read-out on _LiteVQC (classical),lite_vqc C=0.002,5.0,2.6131146883643894,3.878959614448864e-16,results/phase4_l1_curves.json
+L1 read-out on _LiteVQC (classical),lite_vqc C=0.005,6.0,2.4339470349510632,0.0,results/phase4_l1_curves.json
+L1 read-out on _LiteVQC (classical),lite_vqc C=0.01,6.0,2.3939854180925164,0.0,results/phase4_l1_curves.json
+L1 read-out on _LiteVQC (classical),lite_vqc C=0.02,7.0,2.3386160807067555,0.0,results/phase4_l1_curves.json
+L1 read-out on _LiteVQC (classical),lite_vqc C=0.05,10.0,2.323991053269931,0.0,results/phase4_l1_curves.json
+L1 read-out on _LiteVQC (classical),lite_vqc C=0.1,12.0,2.202384277895441,0.0003500309911237169,results/phase4_l1_curves.json
+L1 read-out on _LiteVQC (classical),lite_vqc C=0.2,19.0,2.134894530962091,0.0,results/phase4_l1_curves.json
+L1 read-out on _LiteVQC (classical),lite_vqc C=0.5,21.0,2.1202695035252663,0.0,results/phase4_l1_curves.json
+L1 read-out on _LiteVQC (classical),lite_vqc C=1.0,26.0,2.0502751387026867,0.0,results/phase4_l1_curves.json
+L1 read-out on random Fourier features,rff C=0.001,4.2,3.8961444910825254,0.41432403073227553,results/phase4_l1_curves.json
+L1 read-out on random Fourier features,rff C=0.002,4.8,3.7875973569640875,0.3942508832960748,results/phase4_l1_curves.json
+L1 read-out on random Fourier features,rff C=0.005,5.6,3.4667101952569714,0.47041574704400346,results/phase4_l1_curves.json
+L1 read-out on random Fourier features,rff C=0.01,6.8,3.260376717261098,0.3970463485864293,results/phase4_l1_curves.json
+L1 read-out on random Fourier features,rff C=0.02,9.0,3.06004978885803,0.38897414590980023,results/phase4_l1_curves.json
+L1 read-out on random Fourier features,rff C=0.05,16.4,2.7843481005118824,0.3217616564619793,results/phase4_l1_curves.json
+L1 read-out on random Fourier features,rff C=0.1,25.0,2.6402805129469353,0.30662116066048395,results/phase4_l1_curves.json
+L1 read-out on random Fourier features,rff C=0.2,29.8,2.583238479018428,0.24134385395186914,results/phase4_l1_curves.json
+L1 read-out on random Fourier features,rff C=0.5,38.0,2.5498603379688976,0.14845591325386037,results/phase4_l1_curves.json
+L1 read-out on random Fourier features,rff C=1.0,51.2,2.493600997130778,0.15307821408997366,results/phase4_l1_curves.json
+L1 read-out on raw embedding,raw_scaled C=0.001,9.0,3.8769709898716878,0.0,results/phase4_l1_curves.json
+L1 read-out on raw embedding,raw_scaled C=0.002,9.0,3.6038812297767495,0.00035003099112619954,results/phase4_l1_curves.json
+L1 read-out on raw embedding,raw_scaled C=0.005,12.0,3.1542849727757933,0.0,results/phase4_l1_curves.json
+L1 read-out on raw embedding,raw_scaled C=0.05,12.0,2.476726346934998,0.00042869866120688724,results/phase4_l1_curves.json
+L1 read-out on raw embedding,raw_scaled C=0.02,13.0,2.5292779891953643,0.0,results/phase4_l1_curves.json
+L1 read-out on raw embedding,raw_scaled C=0.01,14.0,2.7896211852704034,0.0007000619822499165,results/phase4_l1_curves.json
+L1 read-out on raw embedding,raw_scaled C=0.1,15.0,2.4339470349510632,0.0,results/phase4_l1_curves.json
+L1 read-out on raw embedding,raw_scaled C=0.2,15.0,2.2994371569385934,0.0,results/phase4_l1_curves.json
+L1 read-out on raw embedding,raw_scaled C=0.5,21.6,2.275724035803522,0.004734562561839262,results/phase4_l1_curves.json
+L1 read-out on raw embedding,raw_scaled C=1.0,33.0,2.2325735644775566,0.0,results/phase4_l1_curves.json
+L1 read-out on untrained quantum circuit,quantum_untrained C=0.001,2.8,3.2639278772207714,0.45434519940732276,results/phase4_l1_curves.json
+L1 read-out on untrained quantum circuit,quantum_untrained C=0.002,3.8,3.136158013635397,0.24799123298203826,results/phase4_l1_curves.json
+L1 read-out on untrained quantum circuit,quantum_untrained C=0.005,4.4,3.1247710689220902,0.20927226838224736,results/phase4_l1_curves.json
+L1 read-out on untrained quantum circuit,quantum_untrained C=0.01,5.0,3.120593754490111,0.16742160206517895,results/phase4_l1_curves.json
+L1 read-out on untrained quantum circuit,quantum_untrained C=0.02,5.6,3.120173366891978,0.14003256407250717,results/phase4_l1_curves.json
+L1 read-out on untrained quantum circuit,quantum_untrained C=0.05,7.4,3.100950637425041,0.0638287725936041,results/phase4_l1_curves.json
+L1 read-out on untrained quantum circuit,quantum_untrained C=0.1,9.4,3.0043673742361188,0.11158563329382495,results/phase4_l1_curves.json
+L1 read-out on untrained quantum circuit,quantum_untrained C=0.2,14.6,2.817256625707183,0.11052412780934284,results/phase4_l1_curves.json
+L1 read-out on untrained quantum circuit,quantum_untrained C=0.5,22.6,2.745902641578006,0.09473013833724463,results/phase4_l1_curves.json
+L1 read-out on untrained quantum circuit,quantum_untrained C=1.0,25.6,2.6965398537850556,0.11667075024502317,results/phase4_l1_curves.json
+L1 read-out on untrained quantum circuit,L2_shared_frozen (dense read-out),161,3.1415384087558964,0.5678328675502785,results/phase3_eval.json
+"Quantum head, θ trained",L1_shared,169,3.0998548670985,0.12487455498671227,results/phase3_eval.json
+"Quantum head, θ trained",L2_shared,177,2.9653449890860335,0.32995754938636923,results/phase3_eval.json
+"Quantum head, θ trained",L3_shared,185,2.6894867621218084,0.17383337897925566,results/phase3_eval.json
+"Quantum head, θ trained",L4_shared (dev-selected),193,2.6138481531986724,0.04075121889575556,results/phase3_eval.json
+"Quantum head, θ trained",L1_tile,321,2.71069526536765,0.0727141268431523,results/phase3_eval.json
+"Quantum head, θ trained",L1_shared_scale,329,2.8898136905248757,0.25041616962829755,results/phase3_eval.json
+"Quantum head, θ trained",L2_shared_scale,337,2.7265233734929906,0.1446711324539249,results/phase3_eval.json
+"Quantum head, θ trained",L3_shared_scale,345,2.615520849741422,0.14753863958786967,results/phase3_eval.json
+"Quantum head, θ trained",L4_shared_scale,353,2.699777936508575,0.1604293046125686,results/phase3_eval.json
+"Quantum head, θ trained",L1_tile_scale,481,2.602304669867292,0.047565799764284405,results/phase3_eval.json
+"Quantum head, θ trained",L2_tile,481,2.723177980407494,0.20982423049933635,results/phase3_eval.json
+"Quantum head, θ trained",L2_tile_scale,641,2.5610907440641273,0.14030269035071644,results/phase3_eval.json
+"Quantum head, θ trained",L3_tile,641,2.5675669095111644,0.08855530389380854,results/phase3_eval.json
+"Quantum head, θ trained",L3_tile_scale,801,2.607371987751636,0.2048492976107006,results/phase3_eval.json
+"Quantum head, θ trained",L4_tile,801,2.681964054604331,0.10937963975480836,results/phase3_eval.json
+"Quantum head, θ trained",L4_tile_scale,961,2.5164821969193656,0.050062621662436566,results/phase3_eval.json

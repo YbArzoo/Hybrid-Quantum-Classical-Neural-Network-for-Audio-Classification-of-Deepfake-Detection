@@ -67,3 +67,17 @@
   - For context only (not a fair comparison yet): the Phase 1 classical L1 logistic on the raw embedding reached eval EER 2.3–2.75% with 15–35 weights. Phase 4 has to settle this with the same pipeline.
 - Tests: dev added to `tests/test_data.py`; 30 pass.
 - **Next step:** Phase 4. Classical heads through the same torch pipeline (logistic on the standardised 160-D input, small MLPs at matched parameter counts, random-feature map with the same shape, `_LiteVQC` control), same dev tuning and seeds. Then the params-vs-EER figure, then the PLAN §7 decision point with the user.
+
+## 2026-12-07 — Phase 4: fair baselines (done) → PLAN §7 decision point
+- **New code:** `features.py` (`lite_features` = the original `_LiteVQC`; **verified exact**: the paper's saved model gives AUC 0.9979 / EER 2.09% / ACC 94.84% on it; `rff_features`), `heads.MLPHead`, `train.sweep` (the Phase 3 procedure for any head). Scripts: `phase4_torch_baselines.py`, `phase4_l1_curves.py`, `phase4_per_attack.py`, `phase4_plot.py`. 34 tests pass.
+- **L1 stability fixed:** liblinear `tol=1e-6` makes the non-zero count seed-independent (default tol: 22–33 weights at the same C; tol 1e-6: 14).
+- **Classical torch heads, same procedure as Phase 3** (`results/phase4_torch_eval.json`, commit `697c059`):
+  - **Logistic on the circuit's own per-tile-standardised input: 161 params, eval EER 2.34 ± 0.07%** (dev 0.39%, the best dev of every head).
+  - Logistic on the globally scaled input: 3.47%. Tiny MLPs (163–973 params): 2.74–4.18%. Dev-selected classical: mlp6_scaled, 2.95 ± 0.27%.
+- **L1 curves** (`results/phase4_l1_curves.json`, commit `4d68732`; 10 C × 5 seeds; dev-selected C):
+  - `_LiteVQC` (classical) 26 params **2.05%**; raw embedding 21–22 params 2.28%; RFF 22–29 params 2.64 ± 0.31%; untrained quantum circuit 21–24 params 2.75 ± 0.10%.
+  - `_LiteVQC`'s dev optimum is at the grid edge (C=1.0).
+- **Per-attack EER** (`results/phase4_per_attack.json`): A10 is the hardest attack for every model (7.3–14.0%). Training θ halves the frozen circuit's A10 EER (14.0 → 7.9%). The matched logistic is lowest or equal-lowest on most attacks.
+- **Figure:** `figures/params_vs_eer.pdf/.png`, with the table view in `figures/params_vs_eer.csv`.
+- **Conclusion so far:** under identical data, tuning and seeds, the trained quantum head (dev-selected: 193 params, 2.61%) is beaten by classical heads at every budget. Examples: a 161-param logistic on the same input gets 2.34%, and ~21-param L1 heads on the raw embedding get 2.28%. Training θ helps relative to the untrained circuit (3.14% → 2.61%, mostly on A10), but the gain comes with ~10× the parameters of sparse classical heads that do better. The per-tile standardisation (the circuit's input encoding) explains most of what the quantum head achieves.
+- **Next step:** PLAN §7 decision point with the user: how to frame the paper (honest benchmark / negative result). Then Phase 5 (shot noise) and Phase 6 (acoustic robustness, needs a subset-size and runtime decision).
