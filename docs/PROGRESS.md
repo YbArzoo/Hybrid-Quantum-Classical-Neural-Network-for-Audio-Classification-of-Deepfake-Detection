@@ -195,3 +195,19 @@
   - The L1 heads are refit deterministically, so their 5 seeds give identical or near-identical fits and their std is ≈ 0. That is not a measure of training variance.
   - ACC is uninformative here: it uses the clean-dev threshold, and the subset is 90% spoof. Reverb gives about 92% ACC at about 27% EER; AWGN drops ACC to about 52%. EER is the primary metric.
 - **Next:** Phase 7, freeze results (`RESULTS.md`, `run_all`). Before Phase 8, agree the claims with the user (PLAN §7).
+
+## 2026-12-08 — Phase 7: results frozen and reproduced (done)
+- **New:** `docs/RESULTS.md` (every final table, rendered only from `results/*.json` by `scripts/freeze.py report`, each table linking its source JSON), `results/inputs_manifest.json` (sha256 of the 134 frozen input files: embeddings, Phase 6 subset, checkpoint), `scripts/run_all.ps1`, `README.md`.
+- `HQCNN_OUT` (in `src/hqcnn/results.py`) sends a rerun's results and figures to a separate folder, so the frozen `results/` and `figures/` are never overwritten. The figure scripts now write through it.
+- **Not rerun:** embedding extraction (Phase 2 dev, Phase 6 conditions). Those outputs are frozen inputs, checked by sha256 before every rerun.
+- **Fresh rerun** (`scripts/run_all.ps1`, commit `08f476c`, clean tree): 2026-12-07 20:24 to 2026-12-08 00:28, about 4 h on the RTX 3060.
+  - Frozen inputs verified; 46 tests pass; both Phase 2 audio checks pass.
+  - **All 46 result JSONs are identical to the frozen ones** in every field except timings (training seconds, extraction speed). Training is bit-for-bit deterministic on this machine.
+  - `docs/RESULTS.md`, `figures/params_vs_eer.csv` and `figures/eer_vs_shots.csv` are **byte-identical**. Log: `results/raw/run_all.log`; rerun outputs in `rerun/` (git-ignored).
+  - Phase 7's "done when" is met.
+- **Note:** the early small configs ran up to 1.9× slower than the first time. The CPU-bound kernel launches were slowed by background desktop load; the GPU was not throttled (driver reason: idle only).
+- **Repository decisions (user, 2026-12-07):**
+  - Publish to the original GitHub repo as a new branch, keeping the old code and its tag untouched.
+  - Strip the co-author trailers from history first, with an old→new commit map, because `results/*.json` record the old hashes.
+  - Push only after the Phase 8 claims are agreed.
+- **Next:** history rewrite + commit map (local only). Then the PLAN §7 decision point before Phase 8: agree the final claims with the user and supervisors.
