@@ -3,6 +3,7 @@
 Usage: python scripts/phase2_check_la.py <LA folder that contains ASVspoof2019_LA_train/dev/eval>
 Writes results/phase2_la_integrity.json. Any failed check raises before anything is written.
 """
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -36,8 +37,8 @@ def main(la_root):
         # the official dev/eval folders also hold ASV enrollment audio (LA_D_A*, LA_E_A*), listed in the ASV
         # protocols; anything else is unexpected
         extra = flacs - set(utts)
-        enrol = set(" ".join(f.read_text() for f in (la_root / "ASVspoof2019_LA_asv_protocols").glob(
-            f"*.{part}.*.trn.txt")).split()) if part != "train" else set()
+        enrol = set(re.findall(r"LA_[DE]_A\d+", " ".join(f.read_text() for f in (
+            la_root / "ASVspoof2019_LA_asv_protocols").glob(f"*.{part}.*.trn.txt"))))  # comma-separated lists
         assert extra <= enrol, f"{part}: {len(extra - enrol)} flac files in neither the CM nor the ASV protocols"
         assert attacks == ATTACKS[part], f"{part}: spoof attacks {sorted(attacks)}"
         report[part] = {"n": n, "bonafide": labels[0], "spoof": labels[1], "flac_files": len(flacs),
