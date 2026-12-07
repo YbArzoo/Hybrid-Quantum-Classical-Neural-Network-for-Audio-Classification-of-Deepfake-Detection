@@ -1,0 +1,28 @@
+{
+  "name": "phase6/extract_10dB_qdc_gain_only",
+  "timestamp": "2026-12-07T14:02:20.186987+00:00",
+  "git_commit": "801e67a581a07a99ba0b888e3dc7b320b9318eb8",
+  "git_dirty": false,
+  "env": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "torch": "2.14.1+cu126",
+    "cuda": "12.6",
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "pennylane": "0.45.1",
+    "sklearn": "1.9.1"
+  },
+  "seed": null,
+  "config": {
+    "condition": "10dB_qdc_gain_only",
+    "description": "constant mask 0.45 (no gate, no tilt): gain control",
+    "subset": "data/subsets/noise_subset.csv",
+    "qdc_shots": 1024,
+    "la_root": "D:/BRACU/ALL BRAC STUFF/THESIS/AVS Spoof LA/LA"
+  },
+  "metrics": {
+    "n": 10000,
+    "seconds": 447.3676378726959,
+    "sha256": "7a374d24f95d8004f97d27627214b4a2e16c998d1c9de3413e560d5ffb61b5b7"
+  }
+}

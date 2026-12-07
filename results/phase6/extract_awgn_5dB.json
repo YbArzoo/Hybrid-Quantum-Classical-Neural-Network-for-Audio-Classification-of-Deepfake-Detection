@@ -1,0 +1,28 @@
+{
+  "name": "phase6/extract_awgn_5dB",
+  "timestamp": "2026-12-07T12:58:27.213734+00:00",
+  "git_commit": "801e67a581a07a99ba0b888e3dc7b320b9318eb8",
+  "git_dirty": false,
+  "env": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "torch": "2.14.1+cu126",
+    "cuda": "12.6",
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "pennylane": "0.45.1",
+    "sklearn": "1.9.1"
+  },
+  "seed": null,
+  "config": {
+    "condition": "awgn_5dB",
+    "description": "AWGN 5 dB",
+    "subset": "data/subsets/noise_subset.csv",
+    "qdc_shots": 1024,
+    "la_root": "D:/BRACU/ALL BRAC STUFF/THESIS/AVS Spoof LA/LA"
+  },
+  "metrics": {
+    "n": 10000,
+    "seconds": 461.6771671772003,
+    "sha256": "52120fc29122ad041383c26169af4d4c6b1b71bf01b82b44dd627f0a3ca5a532"
+  }
+}

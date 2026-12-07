@@ -1,0 +1,28 @@
+{
+  "name": "phase6/extract_awgn_10dB",
+  "timestamp": "2026-12-07T13:05:30.424411+00:00",
+  "git_commit": "801e67a581a07a99ba0b888e3dc7b320b9318eb8",
+  "git_dirty": false,
+  "env": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "torch": "2.14.1+cu126",
+    "cuda": "12.6",
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "pennylane": "0.45.1",
+    "sklearn": "1.9.1"
+  },
+  "seed": null,
+  "config": {
+    "condition": "awgn_10dB",
+    "description": "AWGN 10 dB (= QDC ablation d, no denoising)",
+    "subset": "data/subsets/noise_subset.csv",
+    "qdc_shots": 1024,
+    "la_root": "D:/BRACU/ALL BRAC STUFF/THESIS/AVS Spoof LA/LA"
+  },
+  "metrics": {
+    "n": 10000,
+    "seconds": 423.1169910430908,
+    "sha256": "65dc31023942a6570937ade15c578d0acb97a54e63c6675dfea99f1545d43fb3"
+  }
+}

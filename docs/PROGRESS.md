@@ -164,3 +164,34 @@
   - New check: median > 0.99999, 1st percentile > 0.999, min > 0.99. Embeddings are now saved before the check.
   - All Phase 6 conditions are extracted through the same pipeline (default settings, as in the Phase 2 dev extraction), so within-Phase-6 comparisons are unaffected.
 - Runtime note: LA is on the HDD (37 ms per uncached flac read). The first pass is I/O-bound at about 550 utterances/min; later passes hit the OS file cache.
+
+## 2026-12-07 — Phase 6 results (acoustic robustness + QDC ablation; done)
+- **Extraction:** all 11 conditions finished, about 1 h 35 min in total. Embeddings are in `data/embeddings/phase6/<cond>.npy`, with seconds and sha256 per condition in `results/phase6/extract_<cond>.json`. The clean check passed under the amended rule: min 0.9921, 1st percentile 0.99947, median 0.9999996.
+- **Eval:** run once, at commit `801e67a` (clean tree), via `python scripts/phase6_robustness.py eval`. All numbers below come from `results/phase6_robustness.json`, which also holds the per-seed values, bootstrap CIs, AUC and ACC. The log is in `results/raw/phase6_eval.log`.
+- **Eval EER (%) on the 10,000-utterance subset, mean ± std over seeds 0–4.** Clean values differ slightly from the full-eval numbers of Phases 3–4 because this is a subset, so compare only within this table.
+
+| condition | quantum L4_shared (dev-sel.) | quantum L2 frozen (original) | linear_tile | mlp6_scaled | L1 raw (C=0.5) | L1 _LiteVQC (C=1.0) |
+|---|---|---|---|---|---|---|
+| clean | 2.40 ± 0.05 | 2.95 ± 0.56 | 2.28 ± 0.08 | 2.87 ± 0.23 | 2.24 ± 0.00 | 1.94 ± 0.00 |
+| AWGN 0 dB | 32.92 ± 0.41 | 32.46 ± 0.36 | 33.28 ± 0.08 | 32.28 ± 0.77 | 34.01 ± 0.00 | 34.42 ± 0.00 |
+| AWGN 5 dB | 27.29 ± 0.81 | 27.31 ± 0.51 | 27.41 ± 0.12 | 27.44 ± 0.40 | 28.39 ± 0.00 | 27.91 ± 0.00 |
+| AWGN 10 dB | 20.13 ± 0.95 | 21.15 ± 1.01 | 19.61 ± 0.06 | 21.34 ± 1.11 | 21.12 ± 0.00 | 19.96 ± 0.00 |
+| AWGN 20 dB | 11.05 ± 0.45 | 11.74 ± 0.95 | 10.43 ± 0.21 | 12.89 ± 0.62 | 11.06 ± 0.00 | 10.38 ± 0.00 |
+| reverb | 27.14 ± 2.74 | 26.86 ± 4.78 | 28.96 ± 0.86 | 17.17 ± 5.55 | 26.67 ± 0.04 | 35.67 ± 0.00 |
+| 10 dB + Wiener | 14.42 ± 1.06 | 14.61 ± 1.12 | 17.46 ± 0.69 | 13.05 ± 1.81 | 16.91 ± 0.05 | 19.09 ± 0.00 |
+| 10 dB + QDC (paper) | 20.79 ± 0.60 | 21.36 ± 0.41 | 21.39 ± 0.22 | 22.00 ± 0.19 | 21.49 ± 0.00 | 19.86 ± 0.00 |
+| 10 dB + QDC tilt only | 19.02 ± 0.53 | 19.67 ± 0.56 | 19.58 ± 0.15 | 20.41 ± 0.56 | 19.67 ± 0.00 | 18.36 ± 0.03 |
+| 10 dB + QDC gate only | 22.70 ± 0.75 | 22.67 ± 0.64 | 22.34 ± 0.16 | 23.46 ± 0.35 | 23.15 ± 0.00 | 22.09 ± 0.00 |
+| 10 dB + constant 0.45 mask | 21.46 ± 1.00 | 21.67 ± 0.71 | 21.20 ± 0.19 | 22.80 ± 0.53 | 21.80 ± 0.00 | 21.14 ± 0.00 |
+
+- **Findings:**
+  1. **Every head degrades in about the same way.** At AWGN 10 dB the six heads lie between 19.6 and 21.3%, and their bootstrap 95% CIs overlap. There is no robustness advantage for the quantum heads, trained or untrained.
+  2. **QDC as in the paper does not help.** It is 0.1–1.8 points *worse* than no denoising for five of six heads and equal for _LiteVQC (19.86 vs 19.96).
+     - Its quantum gate on its own is the worst variant for every head.
+     - A constant 0.45 mask (pure gain change, no circuit) is within about 1 point of full QDC, and tilt-only (purely classical) is the best QDC variant for every head. Whatever QDC does comes from its classical tilt, not from the circuit.
+  3. **The classical Wiener filter is the effective denoiser:** it lowers EER by 2–8 points for the trained heads, but only by 0.9 for _LiteVQC.
+  4. **Reverb gives a large seed spread** (mlp6 17.2 ± 5.6, L2 frozen 26.9 ± 4.8), so no ranking between heads is reliable there.
+- **Notes:**
+  - The L1 heads are refit deterministically, so their 5 seeds give identical or near-identical fits and their std is ≈ 0. That is not a measure of training variance.
+  - ACC is uninformative here: it uses the clean-dev threshold, and the subset is 90% spoof. Reverb gives about 92% ACC at about 27% EER; AWGN drops ACC to about 52%. EER is the primary metric.
+- **Next:** Phase 7, freeze results (`RESULTS.md`, `run_all`). Before Phase 8, agree the claims with the user (PLAN §7).
