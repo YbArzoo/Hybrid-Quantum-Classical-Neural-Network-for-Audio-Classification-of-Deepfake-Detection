@@ -21,7 +21,7 @@ def _git(*args):
 def run_info():
     return {
         "git_commit": _git("rev-parse", "HEAD"),
-        "git_dirty": bool(_git("status", "--porcelain")),
+        "git_dirty": bool(_git("status", "--porcelain", "--", ".", ":!results")),  # new result files are not code changes
         "env": {
             "python": platform.python_version(),
             "numpy": np.__version__,
