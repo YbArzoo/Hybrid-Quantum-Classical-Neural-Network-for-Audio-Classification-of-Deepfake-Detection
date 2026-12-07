@@ -22,20 +22,28 @@ class QuantumHead(nn.Module):
     theta starts at uniform(-0.1, 0.1) like the original.
     """
 
-    def __init__(self, layers=2, per_tile=False, learn_scale=False, train_theta=True):
+    def __init__(self, layers=2, per_tile=False, learn_scale=False, train_theta=True, reupload=False, rz=False):
         super().__init__()
         shape = (N_TILES, layers, NQ) if per_tile else (layers, NQ)
         self.theta = nn.Parameter(torch.empty(shape).uniform_(-0.1, 0.1), requires_grad=train_theta)
         self.scale = nn.Parameter(torch.full((N_TILES, NQ), math.pi / 4), requires_grad=learn_scale)
         self.readout = nn.Linear(N_TILES * NQ, 1)
-        self.per_tile = per_tile
+        self.per_tile, self.reupload = per_tile, reupload
+        self.phi = None  # RZ angles (L-1 layers); created last so configs without RZ initialise exactly as before
+        if rz:
+            assert layers >= 2, "RZ needs a non-final layer"
+            pshape = (N_TILES, layers - 1, NQ) if per_tile else (layers - 1, NQ)
+            self.phi = nn.Parameter(torch.empty(pshape).uniform_(-0.1, 0.1), requires_grad=train_theta)
+
+    def _rows(self, p, b):
+        """Per-tile parameters (20, ...) -> one copy per row of the (b*20)-row batch."""
+        return p.expand(b, *p.shape).reshape(b * N_TILES, *p.shape[1:]) if self.per_tile else p
 
     def features(self, z):
         b = z.shape[0]
         ang = torch.clamp(z * self.scale, -ANG_MAX, ANG_MAX).reshape(b * N_TILES, NQ)
-        th = self.theta.expand(b, *self.theta.shape).reshape(b * N_TILES, *self.theta.shape[1:]) \
-            if self.per_tile else self.theta
-        return circuit(ang, th).reshape(b, N_TILES * NQ)
+        phi = None if self.phi is None else self._rows(self.phi, b)
+        return circuit(ang, self._rows(self.theta, b), phi, self.reupload).reshape(b, N_TILES * NQ)
 
     def forward(self, z):
         return self.readout(self.features(z)).squeeze(-1)

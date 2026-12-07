@@ -65,16 +65,25 @@ def _ry_all(st, th):
     return t.reshape(m, -1)
 
 
-def circuit(ang, theta):
+def circuit(ang, theta, phi=None, reupload=False):
     """ang (M, 8) angles, theta (L, 8) shared or (M, L, 8) per row -> (M, 8) analytic <Z_w>.
 
-    Differentiable in both. L counts RY layers including the one merged with the encoding (original: L=2).
+    Differentiable in all inputs. L counts RY layers including the one merged with the encoding (original: L=2).
+    Layer l: RY(theta_l [+ ang if l == 0 or reupload]) on every wire, then RZ(phi_l) if phi is given and l < L-1,
+    then the CNOT ring. phi: (L-1, 8) or (M, L-1, 8). An RZ in the last layer would only add a phase before the
+    final permutation and Z measurement, so it cannot change <Z> and is left out instead of counted as a parameter.
     """
     ring = RING.to(ang.device)
-    st = _product_state(ang + theta[..., 0, :])[:, ring]
-    for layer in range(1, theta.shape[-2]):
-        st = _ry_all(st, theta[..., layer, :])[:, ring]
-    return (st**2) @ ZSIGN.to(device=ang.device, dtype=st.dtype)
+    zs = ZSIGN.to(device=ang.device, dtype=ang.dtype)
+    st = _product_state(ang + theta[..., 0, :])
+    for layer in range(theta.shape[-2]):
+        if layer:
+            st = _ry_all(st, theta[..., layer, :] + ang if reupload else theta[..., layer, :])
+        if phi is not None and layer < theta.shape[-2] - 1:
+            # RZ(p) = diag(e^{-ip/2}, e^{ip/2}) per wire -> basis phase -1/2 * sum_w p_w z_w
+            st = st * torch.exp(-0.5j * (phi[..., layer, :] @ zs.T))
+        st = st[:, ring]
+    return (st.abs() ** 2) @ zs
 
 
 def qfeatures(X, theta, device="cuda", chunk=200_000):

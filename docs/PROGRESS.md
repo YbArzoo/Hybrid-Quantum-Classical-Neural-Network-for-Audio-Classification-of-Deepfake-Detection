@@ -81,3 +81,13 @@
 - **Figure:** `figures/params_vs_eer.pdf/.png`, with the table view in `figures/params_vs_eer.csv`.
 - **Conclusion so far:** under identical data, tuning and seeds, the trained quantum head (dev-selected: 193 params, 2.61%) is beaten by classical heads at every budget. Examples: a 161-param logistic on the same input gets 2.34%, and ~21-param L1 heads on the raw embedding get 2.28%. Training θ helps relative to the untrained circuit (3.14% → 2.61%, mostly on A10), but the gain comes with ~10× the parameters of sparse classical heads that do better. The per-tile standardisation (the circuit's input encoding) explains most of what the quantum head achieves.
 - **Next step:** PLAN §7 decision point with the user: how to frame the paper (honest benchmark / negative result). Then Phase 5 (shot noise) and Phase 6 (acoustic robustness, needs a subset-size and runtime decision).
+
+## 2026-12-07 — Phase 3b pre-declaration (written and committed BEFORE any variant was trained)
+- PLAN §7 decision after Phase 4: the user chose **"try a few more quantum variants first"**.
+- **The variant set, fixed now:** shared θ, L ∈ {2, 3, 4} × {data re-uploading (encoding angles added again in every layer), RZ after every non-final RY layer (an RZ in the last layer cannot change ⟨Z⟩ so it isn't added), both}. That's 9 configs, `scripts/phase3b_variants.py`. Simulator extended and verified against PennyLane (1,000 pairs per variant, < 1e-6; RZ gradients vs parameter-shift). Phase 3 weights reload bit-identically.
+- **Procedure:** identical to Phase 3 (Adam, balanced BCE, lr ∈ {3e-3, 1e-2, 3e-2} on seed-0 dev, seeds 0–4, early stop on dev EER).
+- **Rules:**
+  - each variant is scored on eval once, and reported whatever the result;
+  - the **overall quantum headline = lowest mean dev EER across all 25 trained quantum configs** (16 from Phase 3 + 9 from Phase 3b = 25), chosen before eval is loaded;
+  - the paper states how many quantum configurations were tried (Phase 3: 16 trained + 1 frozen; Phase 3b: 9).
+- **No further variants after this** unless the user asks again; each one would be another look at eval.

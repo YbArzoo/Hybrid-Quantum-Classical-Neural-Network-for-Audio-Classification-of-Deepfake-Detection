@@ -55,6 +55,50 @@ def test_matches_audit_qsim_on_real_embeddings():
     assert np.abs(ref - ours).max() < 1e-6
 
 
+@qml.qnode(DEV, interface="torch", diff_method="parameter-shift")
+def pl_variant(ang, theta, phi, reupload):
+    """Re-uploading / RZ variants, gate by gate: layer l = RY(x) if l==0 or reupload, RY(theta_l), RZ(phi_l) if
+    l < L-1, CNOT ring."""
+    L = theta.shape[0]
+    for layer in range(L):
+        for w in range(NQ):
+            if layer == 0 or reupload:
+                qml.RY(ang[:, w], wires=w)
+            qml.RY(theta[layer, w], wires=w)
+            if phi is not None and layer < L - 1:
+                qml.RZ(phi[layer, w], wires=w)
+        for c, t in RING:
+            qml.CNOT([c, t])
+    return [qml.expval(qml.PauliZ(w)) for w in range(NQ)]
+
+
+@pytest.mark.parametrize("layers", [2, 3])
+@pytest.mark.parametrize("reupload,rz", [(True, False), (False, True), (True, True)])
+def test_variants_match_pennylane_on_1000_pairs(layers, reupload, rz):
+    rng = np.random.default_rng(10 * layers + 2 * reupload + rz)
+    worst = 0.0
+    for _ in range(100):  # 100 parameter sets x 10 inputs
+        ang = torch.from_numpy(rng.uniform(-np.pi / 2, np.pi / 2, (10, NQ)))
+        theta = torch.from_numpy(rng.uniform(-np.pi, np.pi, (layers, NQ)))
+        phi = torch.from_numpy(rng.uniform(-np.pi, np.pi, (layers - 1, NQ))) if rz else None
+        ref = torch.stack(pl_variant(ang, theta, phi, reupload), 1)
+        worst = max(worst, (ref - circuit(ang, theta, phi, reupload)).abs().max().item())
+    assert worst < 1e-6, worst
+
+
+def test_rz_gradients_match_pennylane_parameter_shift():
+    rng = np.random.default_rng(11)
+    for _ in range(3):
+        ang = torch.from_numpy(rng.uniform(-np.pi / 2, np.pi / 2, (1, NQ)))
+        theta = torch.from_numpy(rng.uniform(-np.pi, np.pi, (3, NQ)))
+        w = torch.from_numpy(rng.normal(size=NQ))
+        ph_ref = torch.tensor(rng.uniform(-np.pi, np.pi, (2, NQ)), requires_grad=True)
+        ph_ours = ph_ref.detach().clone().requires_grad_(True)
+        (torch.stack(pl_variant(ang, theta, ph_ref, True), 1)[0] @ w).backward()
+        (circuit(ang, theta, ph_ours, True)[0] @ w).backward()
+        assert torch.allclose(ph_ref.grad, ph_ours.grad, atol=1e-6), (ph_ref.grad - ph_ours.grad).abs().max()
+
+
 def test_per_row_theta_matches_pennylane():
     rng = np.random.default_rng(7)
     ang = rng.uniform(-np.pi / 2, np.pi / 2, (20, NQ))
