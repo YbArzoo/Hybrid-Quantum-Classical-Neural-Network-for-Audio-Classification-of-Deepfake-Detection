@@ -1,0 +1,47 @@
+{
+  "name": "phase2_reextract_check",
+  "timestamp": "2026-12-07T07:07:12.392569+00:00",
+  "git_commit": "55c6ef3c75f14444e5be26131d34bb223174f1dd",
+  "git_dirty": false,
+  "env": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "torch": "2.14.1+cu126",
+    "cuda": "12.6",
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "pennylane": "0.45.1",
+    "sklearn": "1.9.1"
+  },
+  "seed": null,
+  "config": {
+    "la_root": "D:\\BRACU\\ALL BRAC STUFF\\THESIS\\AVS Spoof LA\\LA",
+    "xlsr": "facebook/wav2vec2-xls-r-300m",
+    "ckpt": "Z:\\BRAC\\ALL BRAC STUFF\\QCNN CODE\\QCNN_fixed\\checkpoints\\best_w2v_model.pth",
+    "ckpt_sha256": "4c7bef94c02fc5434ed4aa4907953558ae12b1a2b14836d718751b00a7279cd9",
+    "n": 200,
+    "seed": 0,
+    "min_cosine": 0.999
+  },
+  "metrics": {
+    "passed": true,
+    "n": 200,
+    "cosine": {
+      "min": 0.999451220035553,
+      "median": 0.9999997615814209,
+      "mean": 0.9999886155128479
+    },
+    "relative_l2_error": {
+      "max": 0.03323080763220787,
+      "median": 0.0007137343054637313
+    },
+    "max_abs_diff": 0.3440552353858948,
+    "sec_per_utt": 0.04993995070457458,
+    "worst_utts": [
+      "LA_T_6753011",
+      "LA_T_4114060",
+      "LA_T_1405672",
+      "LA_T_1584369",
+      "LA_T_3707104"
+    ]
+  }
+}
