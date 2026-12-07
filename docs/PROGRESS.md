@@ -50,3 +50,20 @@
 - **New:** `src/hqcnn/w2vaasist.py` (verbatim architecture; strict state_dict load OK), `src/hqcnn/backbone.py`, `data.read_protocol`, `scripts/phase2_check_la.py` (counts, labels, attacks, flac presence, saved ids/labels vs protocol → `results/phase2_la_integrity.json`), `scripts/phase2_extract.py` (`check`: 200 train utts vs saved, min cosine ≥ 0.999 → `results/phase2_reextract_check.json`; `extract`: dev in protocol order, resumable, gated on the check). `tests/test_backbone.py`; 22 tests pass. pytest temp dir set to `.pytest_tmp` (the sandbox blocks the default).
 - **Blocked:** (1) the XLS-R download was refused by the tool permission system: the user must allow it or run it themselves; (2) LA path not given yet (download was at 78% at the time).
 - **Next step:** with the LA path P: `python scripts/phase2_check_la.py P`, then `python scripts/phase2_extract.py check P`, then (only if passed) `... extract P`.
+
+## 2026-12-07 — Phase 2 done, Phase 3 done (trained circuit)
+- **Phase 2:** LA at `D:\BRACU\ALL BRAC STUFF\THESIS\AVS Spoof LA\LA` (official Edinburgh DataShare release).
+  - `results/phase2_la_integrity.json`: all counts, labels and attacks match; saved train/eval embeddings match the protocol in ids, labels **and order**. The dev/eval flac folders also contain 142/696 ASV enrollment files (`LA_*_A*`, listed in the ASV `.trn` protocols); they're ignored, and anything else would fail.
+  - `results/phase2_reextract_check.json`: 200 train utts re-embedded, cosine min 0.99945, median 0.9999998, max relative L2 error 3.3% (GPU rounding plus top-k graph pooling). **Passed.**
+  - `results/phase2_extract_dev.json`: dev 24,844 (2,548/22,296) in protocol order, 20 min at ~21 utt/s.
+- **Phase 3 sweep** (`scripts/phase3_sweep.py`, all 17 configs at commit `c1010e9`, clean): QuantumHead (θ + read-out trained jointly, Adam, balanced BCE, early stop on dev EER, lr ∈ {3e-3, 1e-2, 3e-2} chosen on seed 0, then seeds 0–4). Per-config JSONs are in `results/phase3/`, weights in `results/raw/phase3/`.
+  - Dev EER is 0.45–0.60% for every trained config, inside seed noise (one bonafide utt = 0.04 pp). The frozen-θ control is 0.68 ± 0.14%.
+- **Phase 3 eval** (`scripts/phase3_eval.py` → `results/phase3_eval.json`, every config scored once):
+  - **Dev-selected: L4_shared (193 params): eval EER 2.61 ± 0.04%, 95% bootstrap CI [2.44, 2.80]%, AUC 0.9972.**
+  - Frozen-θ control (161 params, original circuit): eval EER 3.14 ± 0.57%, AUC 0.9916. So training θ lowers EER by ~0.5 pp and cuts the seed variance.
+  - All trained configs: eval EER 2.52–3.10%. More parameters (per-tile θ, learned scale, up to 961) give at most ~0.1 pp. The best on eval, L4_tile_scale at 2.52%, was **not** dev-selected and must not be the headline.
+  - Dev ranking predicts eval ranking poorly: dev has the same attacks as train (A01–A06), eval has unseen attacks A07–A19.
+  - **ACC ≈ 89–90% at the dev EER threshold, roughly the all-spoof rate (89.7%).** Diagnosis (L4_shared seed 0): the dev threshold of 3.33 gives eval FPR 0.23% but FNR 11.6%; eval's own EER threshold is −4.79. Unseen attacks score as much less "spoof". Report ACC with this explanation, or prefer EER/AUC. Don't tune the threshold on eval.
+  - For context only (not a fair comparison yet): the Phase 1 classical L1 logistic on the raw embedding reached eval EER 2.3–2.75% with 15–35 weights. Phase 4 has to settle this with the same pipeline.
+- Tests: dev added to `tests/test_data.py`; 30 pass.
+- **Next step:** Phase 4. Classical heads through the same torch pipeline (logistic on the standardised 160-D input, small MLPs at matched parameter counts, random-feature map with the same shape, `_LiteVQC` control), same dev tuning and seeds. Then the params-vs-EER figure, then the PLAN §7 decision point with the user.

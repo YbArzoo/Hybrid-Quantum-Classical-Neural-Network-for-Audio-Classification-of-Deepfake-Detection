@@ -3,8 +3,7 @@ import pytest
 
 from hqcnn.data import SPLITS, load
 
-# dev is added once Phase 2 has extracted it
-AVAILABLE = [k for k in SPLITS if k != "dev"]
+AVAILABLE = list(SPLITS)
 
 
 @pytest.mark.parametrize("name", AVAILABLE)

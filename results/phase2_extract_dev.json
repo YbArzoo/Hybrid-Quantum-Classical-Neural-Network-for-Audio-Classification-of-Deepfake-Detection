@@ -1,0 +1,30 @@
+{
+  "name": "phase2_extract_dev",
+  "timestamp": "2026-12-07T07:27:49.285877+00:00",
+  "git_commit": "c1010e9a98527cdd5702a900e37310625a9f4710",
+  "git_dirty": false,
+  "env": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "torch": "2.14.1+cu126",
+    "cuda": "12.6",
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "pennylane": "0.45.1",
+    "sklearn": "1.9.1"
+  },
+  "seed": null,
+  "config": {
+    "la_root": "D:\\BRACU\\ALL BRAC STUFF\\THESIS\\AVS Spoof LA\\LA",
+    "xlsr": "facebook/wav2vec2-xls-r-300m",
+    "ckpt": "Z:\\BRAC\\ALL BRAC STUFF\\QCNN CODE\\QCNN_fixed\\checkpoints\\best_w2v_model.pth",
+    "ckpt_sha256": "4c7bef94c02fc5434ed4aa4907953558ae12b1a2b14836d718751b00a7279cd9",
+    "chunk": 5000,
+    "batch_files": 16
+  },
+  "metrics": {
+    "n": 24844,
+    "bonafide": 2548,
+    "spoof": 22296,
+    "minutes_this_run": 20.2
+  }
+}
