@@ -66,7 +66,24 @@ def _ry_all(st, th):
 
 
 def circuit(ang, theta, phi=None, reupload=False):
-    """ang (M, 8) angles, theta (L, 8) shared or (M, L, 8) per row -> (M, 8) analytic <Z_w>.
+    """ang (M, 8), theta (L, 8) or (M, L, 8) -> (M, 8) analytic <Z_w>. See probs()."""
+    return probs(ang, theta, phi, reupload) @ ZSIGN.to(device=ang.device, dtype=ang.dtype)
+
+
+def shot_expvals(p, shots, max_samples=2**26):
+    """p (M, 256) basis-state probabilities -> (M, 8) <Z_w> estimated from `shots` joint measurements of all 8
+    wires, as hardware returns them: multinomial counts / shots, then the Z signs. Uses torch's global RNG."""
+    zs = ZSIGN.to(device=p.device, dtype=p.dtype)
+    out, step = [], max(1, max_samples // shots)  # bounds the (rows, shots) index tensor
+    for i in range(0, len(p), step):
+        idx = torch.multinomial(p[i:i + step].clamp_min(0), shots, replacement=True)
+        counts = torch.zeros_like(p[i:i + step]).scatter_add_(1, idx, torch.ones_like(idx, dtype=p.dtype))
+        out.append(counts @ zs / shots)
+    return torch.cat(out)
+
+
+def probs(ang, theta, phi=None, reupload=False):
+    """ang (M, 8) angles, theta (L, 8) shared or (M, L, 8) per row -> (M, 256) basis-state probabilities.
 
     Differentiable in all inputs. L counts RY layers including the one merged with the encoding (original: L=2).
     Layer l: RY(theta_l [+ ang if l == 0 or reupload]) on every wire, then RZ(phi_l) if phi is given and l < L-1,
@@ -83,7 +100,7 @@ def circuit(ang, theta, phi=None, reupload=False):
             # RZ(p) = diag(e^{-ip/2}, e^{ip/2}) per wire -> basis phase -1/2 * sum_w p_w z_w
             st = st * torch.exp(-0.5j * (phi[..., layer, :] @ zs.T))
         st = st[:, ring]
-    return (st.abs() ** 2) @ zs
+    return st.abs() ** 2
 
 
 def qfeatures(X, theta, device="cuda", chunk=200_000):

@@ -134,3 +134,34 @@ def test_gradients_flow_to_theta():
     ang = torch.rand(4, NQ, dtype=torch.float64)
     circuit(ang, theta).sum().backward()
     assert theta.grad is not None and torch.isfinite(theta.grad).all() and theta.grad.abs().sum() > 0
+
+
+def test_shot_expvals_unbiased_with_binomial_variance():
+    from hqcnn.circuits import probs, shot_expvals
+    torch.manual_seed(0)
+    rng = np.random.default_rng(13)
+    ang = torch.from_numpy(rng.uniform(-np.pi / 2, np.pi / 2, (4, NQ)))
+    theta = torch.from_numpy(rng.uniform(-np.pi, np.pi, (2, NQ)))
+    p, exact = probs(ang, theta), circuit(ang, theta)
+    shots, reps = 256, 4000
+    est = shot_expvals(p.repeat(reps, 1), shots, max_samples=2**22).reshape(reps, 4, NQ)
+    var = (1 - exact ** 2) / shots  # each wire's outcome is +-1 with mean <Z>
+    assert ((est.mean(0) - exact).abs() < 5 * (var / reps).sqrt() + 1e-9).all()
+    assert torch.allclose(est.var(0), var, rtol=0.15, atol=1e-6)
+    assert torch.equal(est * shots % 2, (shots * torch.ones_like(est)) % 2)  # counts are integers: S*<Z> has S's parity
+
+
+def test_shot_head_gradient_is_analytic_and_forward_is_sampled():
+    from hqcnn.heads import QuantumHead
+    torch.manual_seed(1)
+    z = torch.randn(6, 20, NQ)
+    head = QuantumHead(layers=2).double()
+    g_an = torch.autograd.grad(head(z.double()).sum(), head.theta)[0]
+    head.shots = 64
+    out = head(z.double())
+    g_sh = torch.autograd.grad(out.sum(), head.theta)[0]
+    assert torch.allclose(g_an, g_sh)
+    k = head.features(z.double()) * 64  # forward is the sampled estimate: 64 * <Z> is an even integer
+    assert torch.allclose(k, k.round()) and (k.round() % 2 == 0).all()
+    head.shots = None
+    assert not torch.allclose(out, head(z.double()))

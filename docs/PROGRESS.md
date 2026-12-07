@@ -102,3 +102,16 @@
 - The figure now includes the 9 variants in the quantum series (`figures/params_vs_eer.*`).
 - **User's framing guidance (2026-12-07):** the paper will say the trained quantum head is *competitive*, not superior. The user also asked whether the quantum part reduces cost. Answer given: no. Classical heads are the same size or smaller (21–161 vs 193 params), the head is ~0.00007% of the ~300M-param frozen backbone, and inference needs 20 circuits per utterance (× shots on hardware) vs one 160-element dot product. The paper must not claim reduced size or compute.
 - **Next step:** Phase 5 (shot noise: 128/512/1024/4096/analytic on the dev-selected head and a few others; optional shot-aware training). Then Phase 6, which needs the user's OK on subset size and runtime (PLAN §7).
+
+## 2026-12-07 — Phase 5 pre-declaration (written and committed BEFORE any Phase 5 training or eval)
+- **Shot model:** each 8-qubit tile circuit is measured S times on all wires (multinomial over the 256 basis-state probabilities, as hardware returns). ⟨Z_w⟩ is the mean of the ±1 outcomes. **Shot noise only, no device noise** (the optional device-noise model is not done). New code: `circuits.probs`, `circuits.shot_expvals`, `QuantumHead.shots` (straight-through gradient), and tests for unbiasedness, binomial variance and integer counts (41 pass).
+- **Shot grid:** S ∈ {128, 512, 1024, 4096, analytic}, with 5 independent shot draws per model seed (analytic: 1).
+  - EER per model seed = mean over draws. Reported as mean ± std over the 5 model seeds, plus the mean within-seed draw std.
+  - ACC at the dev-EER threshold, computed on dev at the same S and draw.
+- **Heads evaluated** (fixed list):
+  - Phase 3 L4_shared (dev-selected, analytic training);
+  - Phase 3 L2_shared (the original architecture with θ trained);
+  - Phase 3 L2_shared_frozen (the untrained original circuit);
+  - shot-aware L4_shared trained at S = 128 and S = 1024.
+- **Shot-aware training:** same procedure as Phase 3 (Adam, balanced BCE, lr ∈ {3e-3, 1e-2, 3e-2} by seed-0 dev EER, seeds 0–4, early stopping on dev EER). The training forward pass and the dev early-stopping score are both sampled at the training S. Everything is reported whatever the result. No further shot configurations will be added after this.
+- Script: `scripts/phase5_shots.py` (train / eval / plot). Outputs: `results/phase5/*.json`, `results/phase5_eval.json`, `figures/eer_vs_shots.*`.

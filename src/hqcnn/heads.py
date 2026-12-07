@@ -4,7 +4,7 @@ import math
 import torch
 from torch import nn
 
-from hqcnn.circuits import ANG_MAX, NQ, circuit, standardise
+from hqcnn.circuits import ANG_MAX, NQ, ZSIGN, probs, shot_expvals, standardise
 
 N_TILES = 20
 
@@ -20,6 +20,8 @@ class QuantumHead(nn.Module):
     per_tile: one theta per tile (20*L*8) instead of shared (L*8). learn_scale: per-tile, per-qubit encoding
     scale (160 params) starting at the original pi/4. train_theta=False freezes the circuit (untrained control).
     theta starts at uniform(-0.1, 0.1) like the original.
+    shots: None = analytic <Z>; an int = <Z> estimated from that many measurements per tile circuit (Phase 5),
+    with a straight-through gradient (forward uses the sampled value, backward the analytic one).
     """
 
     def __init__(self, layers=2, per_tile=False, learn_scale=False, train_theta=True, reupload=False, rz=False):
@@ -28,7 +30,7 @@ class QuantumHead(nn.Module):
         self.theta = nn.Parameter(torch.empty(shape).uniform_(-0.1, 0.1), requires_grad=train_theta)
         self.scale = nn.Parameter(torch.full((N_TILES, NQ), math.pi / 4), requires_grad=learn_scale)
         self.readout = nn.Linear(N_TILES * NQ, 1)
-        self.per_tile, self.reupload = per_tile, reupload
+        self.per_tile, self.reupload, self.shots = per_tile, reupload, None
         self.phi = None  # RZ angles (L-1 layers); created last so configs without RZ initialise exactly as before
         if rz:
             assert layers >= 2, "RZ needs a non-final layer"
@@ -43,7 +45,11 @@ class QuantumHead(nn.Module):
         b = z.shape[0]
         ang = torch.clamp(z * self.scale, -ANG_MAX, ANG_MAX).reshape(b * N_TILES, NQ)
         phi = None if self.phi is None else self._rows(self.phi, b)
-        return circuit(ang, self._rows(self.theta, b), phi, self.reupload).reshape(b, N_TILES * NQ)
+        p = probs(ang, self._rows(self.theta, b), phi, self.reupload)
+        e = p @ ZSIGN.to(p)
+        if self.shots:
+            e = e + (shot_expvals(p.detach(), self.shots) - e).detach()
+        return e.reshape(b, N_TILES * NQ)
 
     def forward(self, z):
         return self.readout(self.features(z)).squeeze(-1)
