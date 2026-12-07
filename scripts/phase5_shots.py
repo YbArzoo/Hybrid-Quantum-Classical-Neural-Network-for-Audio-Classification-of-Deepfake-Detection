@@ -125,10 +125,11 @@ def plot():
                          "ytick.color": "#6b6b6b", "font.family": "DejaVu Sans"})
     fig, ax = plt.subplots(figsize=(6.4, 4.0))
     lines = [["model", "shots", "eval_eer_pct_mean", "eval_eer_pct_std", "shot_draw_std_pct", "auc", "acc_pct"]]
-    for name, (c, m, label) in style.items():
+    for j, (name, (c, m, label)) in enumerate(style.items()):
         rows = [r[name]["by_shots"][k] for k in keys]
+        dodge = 2 ** (0.06 * (j - 2))  # small x offset so overlapping series stay visible
         y, e = [100 * q["eer"]["mean"] for q in rows], [100 * q["eer"]["std"] for q in rows]
-        ax.errorbar(xs, y, yerr=e, color=c, marker=m, ms=6, lw=1.5, capsize=2, elinewidth=1, mec="white",
+        ax.errorbar([x * dodge for x in xs], y, yerr=e, color=c, marker=m, ms=6, lw=1.5, capsize=2, elinewidth=1, mec="white",
                     mew=0.8, label=f"{label} ({r[name]['n_trainable']} params)")
         for k, q in zip(keys, rows):
             lines.append([name, k, f"{100 * q['eer']['mean']:.3f}", f"{100 * q['eer']['std']:.3f}",

@@ -115,3 +115,21 @@
   - shot-aware L4_shared trained at S = 128 and S = 1024.
 - **Shot-aware training:** same procedure as Phase 3 (Adam, balanced BCE, lr ∈ {3e-3, 1e-2, 3e-2} by seed-0 dev EER, seeds 0–4, early stopping on dev EER). The training forward pass and the dev early-stopping score are both sampled at the training S. Everything is reported whatever the result. No further shot configurations will be added after this.
 - Script: `scripts/phase5_shots.py` (train / eval / plot). Outputs: `results/phase5/*.json`, `results/phase5_eval.json`, `figures/eer_vs_shots.*`.
+
+## 2026-12-07 — Phase 5 results (shot noise; done)
+- `results/phase5/L4_shared_train{128,1024}.json` (shot-aware sweeps, commit `b13eb73`). One-time eval: `results/phase5_eval.json` (run from clean `b13eb73`). Figure: `figures/eer_vs_shots.pdf/.png`, table view `figures/eer_vs_shots.csv`.
+- **Eval EER (%), mean ± std over 5 model seeds; 5 shot draws per seed, shots 128 / 512 / 1024 / 4096 / analytic:**
+  - L4_shared, analytic training (dev-selected, 193 params): 2.62 / 2.61 / 2.62 / 2.61 / 2.61 (std ~0.04). **No measurable degradation down to 128 shots.**
+  - L4_shared, trained with 128 shots: 2.67 / 2.67 / 2.67 / 2.68 / 2.68 (± 0.18). Dev 0.495%.
+  - L4_shared, trained with 1024 shots: 2.61 / 2.61 / 2.61 / 2.61 / 2.61 (± 0.06). Dev 0.460%.
+  - L2_shared (original architecture, θ trained, 177): 3.01 / 2.96 / 2.96 / 2.97 / 2.97 (± 0.33).
+  - L2_shared_frozen (untrained original circuit, 161): **3.59** / 3.24 / 3.20 / 3.15 / 3.14 (± 0.57–0.74). This is the only head that degrades clearly at 128 shots.
+  - Shot-draw std within a seed: 0.01–0.06 pp. AUC 0.997 for every L4 head at every shot count. ACC stays ≈ 89–90% (the dev→eval threshold-shift issue from Phase 3; the dev threshold was recomputed at each shot count).
+- **Reading:**
+  - Trained heads are robust to shot noise. The linear read-out sums 160 ⟨Z⟩ estimates, so the per-estimate noise (std ≤ 1/√S ≈ 0.09 at 128 shots) mostly averages out.
+  - Shot-aware training brings no benefit here, because there is nothing to recover. The 128-shot training is slightly worse but within seed noise.
+  - The untrained circuit's dense read-out is the most shot-sensitive.
+- **Running-cost implication for the paper:** on hardware each utterance needs 20 circuits × S shots (2,560 executions at 128 shots). That is feasible, but still far more than one 160-element dot product.
+- **Caveat:** shot noise only. No gate or readout errors, decoherence or device noise model (the PLAN marks the device-noise model as optional; not done). The paper must label this as a shot-noise simulation.
+- Tests: 41 pass.
+- **Next step:** Phase 6 (acoustic robustness on the same subset, plus the honest QDC ablation). Per PLAN §7, confirm the subset size and runtime budget with the user before starting.
