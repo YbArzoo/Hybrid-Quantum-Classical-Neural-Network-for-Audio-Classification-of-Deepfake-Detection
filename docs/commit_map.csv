@@ -1,0 +1,32 @@
+old_commit,new_commit,subject
+14d8fd23b0338dd8a722ef6d7e1e44e95393f35a,a674aff592c421b9c429ef25da0bb4ee3221867a,"chore: phase 0 setup (env, data loader with asserts)"
+f0eb3a69fd736859f44dab4421ab1807ade42faf,674142344ae858a79d3e8022dad137323f6886b0,"feat: torch circuit simulator, metrics, results writer, phase 1 script"
+94e2538cc7b74c0ec289c80afb6948e09f7a1000,113cd727fa27560d859b80a897a80f3795ccd699,fix(phase1): fit over solver seeds 0-4 and compare audit to seed range
+4739db7943bb7bc589dea99231f0e87c02584abd,a05b983f9b5d2075cd33f9e85cb1e89258ee38ad,fix(metrics): EER keeps all ROC points and averages FPR/FNR
+20a03684a2032cb958c1d047671e11b33b9ca7ba,566d0b41c9bc55025f87b571d8349cf4cc07f6b8,results(phase1): audit reproduction JSON and progress log
+28d52fed0674bf9453e406c7e25e38ace714574e,dc0f93ce9cb1b2890b5988dd4035ad3e0a91dd1d,"feat(phase2): backbone port, LA integrity check, re-extraction and dev extraction scripts"
+3d1901f09b940f6552c39db5eed88ba62dad9b8e,6dc3d31957436f70d7faae8dc58d7096ba3f620f,docs: phase 2 progress note
+f910330ea986863c98bd7d92608b7cb84c477200,976eb828ce14686c96d7de49781835c55d1be87d,fix(phase2): LA check allows the official ASV enrollment files
+a8c1ce94e0b78d31dad57b31ec44c26187afea6b,1fb42a8eb52f8744ced9971f6f2acd255fb6f367,fix(phase2): parse comma-separated ASV enrollment lists
+55c6ef3c75f14444e5be26131d34bb223174f1dd,9d3e7d8e8c573987aae6cd3d73b861f1bbd86e2b,results(phase2): LA integrity check passed
+07f7adf8449d8775690afe1c81afaea14da0d55d,0830fdd1277e1cc2961e90620a3b95ab4684084a,results(phase2): re-extraction check passed (min cosine 0.99945)
+233c536ad5e72dfff5ce8aa208338070105a07ba,1cd44b600e131cde997d780c3799a6100c0fac04,"feat(phase3): trainable quantum head, training loop, dev-only sweep"
+8e563b1944a274f30ce395db01ee8ef75b5c286d,ec5e20e4f26b34cfbdad0aac7ff373a41a12da1d,feat(phase3): one-time eval script with dev thresholds and bootstrap CI
+c1010e9a98527cdd5702a900e37310625a9f4710,05535517c46dfb94c0edd94c8e16db60d2fd3570,fix(results): git_dirty ignores files under results/
+64bd333a5232cd236c648ce00820bca6924c6286,4a24c9a554b6534fe424626a63ce64b672e5ba2b,"results(phase2,phase3): dev embeddings, trained-circuit sweep and one-time eval"
+697c059f216734a4bbdb27942d94a3d19258c5ee,8e8c20aef17b5ce78c1e4e52e6ff2f93bce17ee5,"feat(phase4): classical torch heads, fixed feature maps, L1 curves"
+4d6873261c2abfcab45f6a032bf4c90dcf989f13,db2c4cf377d5cdfb79d66bf88932518caf6f0eb1,feat(phase4): params-vs-EER figure script and per-attack EER script; torch baseline results
+8c8898687ce23fcc1998bd6c97d4708453e529cc,d818f2c3cd728fd63436cee1536b5cf134233345,"results(phase4): L1 curves, per-attack EER, params-vs-EER figure"
+db2f8785861dca5a730132047b3c82ebb421495e,d4a9e2692b4f7ddd9dc7afcf20b7cfbe76251a38,"feat(phase3b): pre-declared quantum variants (re-uploading, RZ), verified vs PennyLane"
+e381f7a78551dcf90fbff284dbdcf539ca1296ed,5e671f449bb6b918654bdb1e43c25f00a8211d0a,feat(phase3b): variant sweep/eval script (pre-declared set)
+da309a93d20c210cafbd3f6f6a10c1242f56ed56,4137f616ffc3f94fb5a4e03dd60151987d3662f8,results(phase3b): variant results; figure includes all 25 trained quantum configs
+7b1313d6c5762847a50e8341be4ad974965bba79,5af78cc684943aa60b09c85d8efca3b30f9f93c0,"feat(phase5): exact finite-shot sampling, shot-aware head, pre-declared Phase 5 design"
+b13eb73eddae0891a43fc563bdf05716025d004d,dbb63e5784f1682fba9d7218f947489e06d2639a,results(phase5): shot-aware training sweeps (train/dev only)
+ad5258af520c4ca2a5926cc2dc5543b42e243f67,13e17d5767ab96f8629bc1bcd5088a8e4d91bc15,results(phase5): EER vs shots for 5 heads; shot-aware training compared
+dac1a342883c849e14678172e06ed2dab4b32ee3,d77487f99c91f2adf928d33762765b5dbdb6a401,"feat(phase6): seeded degradations, verified QDC port, 10k stratified subset, pre-declared design"
+f2ee66f32dbbe9b596863c56bac1460bb81c85bb,7c67f9c4c2aa8a2dd03943a462e4260d8fbc405a,docs: correct test count
+801e67a581a07a99ba0b888e3dc7b320b9318eb8,610d353c2a7a7f65e07bd38aa48e1eb5e6917598,"fix(phase6): clean cross-check on the cosine distribution, save before checking (logged in PROGRESS)"
+571b6a78a077f7ab05d353656699cc89e716be04,bc2e433f39665cd6fbdf69fcdf4f94257a37a947,Phase 6 results: acoustic robustness and QDC ablation
+4ae89d320795861160824711b865dd62433960bd,fd1b3602dc3d1f23ddeca76c6b4f99e75e1ec460,docs: correct two Phase 6 deltas
+08f476cf7f2b9e915142d04d9e55fea96c288a31,8eb5bba7b658175f86a644320e2267ec5da79c01,"Phase 7: freeze results (RESULTS.md, inputs manifest, run_all.ps1, README)"
+c605ee7df2e4301cb12adfb7465a51009418daf2,c270bf9e70f266de8f2ea371168d63ee2f3f9646,Phase 7 done: fresh rerun reproduces RESULTS.md and figure data exactly
