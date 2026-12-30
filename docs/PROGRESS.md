@@ -216,3 +216,36 @@
   - Every commit hash changed. `docs/commit_map.csv` maps each original commit (as recorded in the results) to its current one; it covers all 12 commits recorded in `results/*.json` (`git_commit` there is the **old** hash).
   - The pre-rewrite backups were deleted on the user's instruction.
   - Remote `origin` added (the original GitHub repo). **Nothing pushed.**
+
+## 2026-12-08 — Phase 8: paper rewrite for the Array submission (drafted)
+- **Claims agreed (PLAN §7):** the user confirmed that the supervisors agree. The paper shows how a trainable quantum circuit can be built into a classical anti-spoofing system as its head, with accuracy comparable to classical heads: not better, smaller or more robust. Title unchanged. Hardware section dropped (replaced by the shot study). The cover letter discloses the recomputation.
+- **Status from the emails:**
+  - Measurement rejected R1 on 2026-09-21 and offered conditional acceptance at Array.
+  - The transfer arrived at Array as ARRAY-D-26-08959, in "Submissions Sent Back to Author" (2026-12-07). Not published.
+  - Reviewers: R1 said references [16, 21–24] were wrong; R2 said there were AI mistakes; R3 recommended acceptance.
+- **New folder `paper/array_submission/`** (outside the repo; the old v1 folder and `additional docs/` are untouched):
+  - `Journal.tex`: a complete rewrite in `elsarticle`. Exact method description; Tables 1–4 copied from `docs/RESULTS.md`; Figures 1–3 redrawn in TikZ/quantikz; Figures 4–5 are the frozen figures. Anonymised: no CRediT initials, and the repository link moved to the cover letter.
+  - `references.bib`: all 26 entries checked against Crossref, each with a DOI. Corrections: F2Mamba vol 181→205 (2027) with all authors; Gong 2024 full authors; CLAD is now the published version, KBS 335 (2026); Tak 2022 is Odyssey 2022; missing volumes added.
+  - `Cover_Letter.pdf/.tex`, `Response_to_Reviewers.pdf/.tex`, `Highlights.docx` (5 bullets ≤ 85 chars), copies of the title page, CRediT and acknowledgements, and `SUBMISSION_CHECKLIST.md` (EM item types and remaining steps).
+- **Check:** all 175 mean ± std values in `Journal.tex` match `docs/RESULTS.md` (script check).
+- **Issues:**
+  - The local MiKTeX is out of support: its package server is unreachable and `elsarticle`, `booktabs` and `quantikz` are missing. Fetching packages from CTAN and running `latexdiff` were blocked by the permission system. So `Journal.tex` has **not been compiled**, and the marked-up PDF does not exist yet. The letters compile locally with base LaTeX.
+  - The Array Guide for Authors could not be fetched (ScienceDirect blocks automated access), so the review model and the abstract/keyword limits are unconfirmed.
+- **Next:**
+  - Compile on Overleaf and check Figures 1–3.
+  - Make `Journal_diff.pdf` with latexdiff against `v1/Journal.tex`.
+  - Authors confirm the open items in the checklist (affiliation, funding, approval of the letter).
+  - Push the `corrected` branch to GitHub before submitting, since the cover letter links to it.
+- **Update (same day):** at the user's request the cover letter and response are now `.docx` files (the `.tex`/`.pdf` versions were removed) and are worded as further study after the Measurement decision. They keep one factual sentence saying that part of the earlier evaluation code used a classical approximation, and that the earlier hardware run did not execute on the device. The hardware section is framed as future work. Manuscript §4.4 is shortened to match.
+
+## 2026-12-09 — Phase 8 continued
+- The user compiled the manuscript on Overleaf and sent screenshots. Figures 1–3 render. Fixes: in Figure 2 the header labels overlapped and the first CNOT ring touched the gate boxes; in Figure 1 two box widths were too small.
+- `paper/array_submission/Journal_diff.tex` made with latexdiff-so (CTAN) against `v1/Journal.tex`, at the user's request. TikZ/quantikz are treated as pictures, and the old figures are commented out. Not compiled locally: compile it on Overleaf.
+- Title page: Puspita Barua's affiliation set to BRAC University (user).
+- **Next:** compile `Journal_diff.tex` on Overleaf; create the Declarations file with Elsevier's tool; push the `corrected` branch; submit.
+
+## 2026-12-13 — Phase 8: response to reviewers reformatted
+- `paper/array_submission/Response_to_Reviewers.docx` rebuilt in the authors' house format (taken from `paper/additional docs/Response to Reviewers.docx`): header table, "Dear Concern," opening, editor quote, reviewer comments numbered in black bold, replies in red italic with ">>".
+- Reviewer comments quoted verbatim from the Measurement decision email (MEAS-D-26-13644R1). Content unchanged from the earlier draft apart from layout; the Authors row says "withheld for double-blind review".
+- Next: upload to Array (EM) with the other files; GitHub push still awaiting approval.
+- 2026-12-20: `Journal_diff.tex` failed on Overleaf: latexdiff had merged the new Table 4 caption with the deleted hardware section (a \caption spanning a \subsection and two tables). Rebuilt that block by hand-scripted repair (old text as deleted, new Table 4 as one added float); line endings normalised to LF. All 9 floats and captions checked; recompile on Overleaf to confirm.
